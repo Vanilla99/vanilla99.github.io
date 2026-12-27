@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>那扇绿门 · 定制房屋微缩模型与激光切割样片 | The Green Door · Vanilla99</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="从一张虚构住宅参考图到可拆屋顶的微缩模型与镂空纪念牌。转动小楼，试摆垫柱，下载 STL、3MF 和 DXF 样片。A digital architectural miniature, laser-cut panel and free fit samples.">
+<meta name="theme-color" content="#f8f5ec">
+<link rel="canonical" href="https://vanilla99.github.io/green-door/">
+<meta property="og:title" content="那扇绿门 · The Green Door">
+<meta property="og:description" content="One house, two keepsakes. Turn the house, test the spacers and try the sample files.">
+<meta property="og:image" content="https://vanilla99.github.io/green-door/cover.jpg">
+<meta property="og:url" content="https://vanilla99.github.io/green-door/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23183931' rx='8'/%3E%3Cpath d='M8 34V19a12 12 0 0 1 24 0v15M8 19h24M20 19V7m0 12-8-8m8 8 8-8' stroke='%23f8f5ec' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<script>document.documentElement.lang=new URLSearchParams(location.search).get('lang')==='en'||(!new URLSearchParams(location.search).has('lang')&&!navigator.language.startsWith('zh'))?'en':'zh-CN'</script>
+<style>*{box-sizing:border-box}
+:root{--paper:#faf8f1;--ink:#153e36;--green:#174c3d;--line:#ccd4c7;--mute:#52695e;--warm:#934725;--aside:#eeeee4;--g:clamp(22px,5.35vw,88px);--serif:"Iowan Old Style","Baskerville","Georgia","Songti SC","STSong",serif;--sans:"Avenir Next","PingFang SC","Microsoft Yahei",Arial,sans-serif;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+html:lang(en) .cn,html:lang(zh) .us,[hidden],#cal{display:none!important}
+a,button,input,textarea,select{font:inherit;color:inherit}
+a,button{cursor:pointer;text-decoration:none;background:none;border:0;padding:0;transition:background .15s,border-color .15s,color .15s}
+button{line-height:1.3}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b05a36;outline-offset:4px}
+input[type=range]{width:100%;accent-color:var(--green);margin:0;cursor:ew-resize}
+p,h1,h2,dl,dd{margin:0} h1,h2,.serif{font-family:var(--serif);font-weight:500;text-wrap:balance}
+img,video{width:100%;height:auto;display:block;border:0}
+main,header,footer{max-width:1570px;margin:auto}
+header,footer,.brand,nav,.swap,.actions,.turnbar,.chips,.calc,.ruler,.naming{display:flex;align-items:center}
+header,footer{padding:0 var(--g);justify-content:space-between}
+header{height:83px;border-bottom:1px solid var(--line)}
+.brand{gap:10px;font:600 25px/1 var(--serif);letter-spacing:-.045em}
+.brand svg{width:33px;height:34px}
+nav{gap:clamp(14px,2.4vw,39px);font-size:14px}
+nav a:hover,footer a:hover,.rule:hover{color:var(--warm)}
+.talk{font-weight:600}
+.swap{font-size:14px;gap:3px}.swap>span{font-size:13px;color:#a3b2a6}
+.swap button{padding:9px 6px;color:#65756a}
+.swap button[aria-pressed=true]{font-weight:650;text-decoration:underline;text-underline-offset:6px;color:var(--ink)}
+.hero,.twin,.printPlate{display:grid;align-items:center}
+.hero{padding:clamp(40px,5vw,76px) var(--g) clamp(35px,4.3vw,67px);grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:clamp(22px,4vw,56px)}
+.hero>div,.twin>div,.printPlate>div{min-width:0}
+.kicker{font-size:12px;line-height:1.5;font-weight:600;letter-spacing:.14em;color:var(--warm)}
+.lozenge{margin-right:10px}
+.story .kicker{margin-bottom:clamp(25px,2.7vw,43px)}
+h1{font-size:clamp(58px,6.85vw,105px);line-height:.96;letter-spacing:-.04em;margin:0 0 14px}
+:lang(en) h1{font-size:clamp(66px,6.65vw,104px);line-height:.92;letter-spacing:-.055em}
+.story>.serif{font-style:italic;font-size:clamp(25px,2.5vw,43px);color:#44675b;line-height:1.25;margin:14px 0 0}
+.lead{font-size:clamp(19px,1.6vw,25px);line-height:1.58;font-weight:500;letter-spacing:.01em;margin-top:clamp(22px,2.4vw,36px)}
+:lang(en) .lead{letter-spacing:-.022em;font-size:clamp(18px,1.5vw,23px);line-height:1.44}
+.small,.fine,.cap{color:var(--mute);font-size:14px;line-height:1.75}
+.small{max-width:28em;margin-top:16px}
+.actions{gap:24px;row-gap:12px;flex-wrap:wrap;margin-top:26px}
+.actions .primary,.actions button{padding:13px 22px;font-size:15px;font-weight:600;border-radius:3px;background:var(--ink);color:var(--paper);line-height:1.5}
+.actions .primary:hover,.actions button:hover,.naming button:hover{background:#2e6151}
+.actions .primary>span:last-child{margin-left:13px}
+.rule{display:inline-block;font-weight:500;font-size:14.5px;border-bottom:1px solid currentColor;padding:3px 0}
+.viewer{background:var(--ink);color:var(--paper);border-radius:4px;overflow:hidden}
+.stage{position:relative;aspect-ratio:1.5;background:#243831;isolation:isolate}
+.stage>img{touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-drag:none}
+.stage>img:active{cursor:grabbing}
+.stage>video{aspect-ratio:1.5;background:#142822}
+.stage button,#turnTag{position:absolute;top:18px;z-index:1;color:white;font-size:13px;line-height:1.45}
+.stage button{right:18px;display:inline-flex;align-items:center;border:1px solid #ffffff85;background:#08211b80;padding:8px 13px;border-radius:22px}
+.stage button svg{width:14px;height:14px;fill:currentColor;margin-right:6px}
+.stage button:hover{background:var(--ink)}
+#turnTag{left:22px;top:26px;letter-spacing:.16em;font-size:12px}
+.turnbar{background:#153931;padding:16px 24px;gap:20px;font-size:13px;line-height:1.3}
+.turnbar button{color:#e2d4bc;padding:6px}
+.turnbar label,.turnbar button{white-space:nowrap}
+.turnbar input{accent-color:#e9d4aa;height:24px;min-width:38px}
+.ruler{margin:0 var(--g);color:#556c5f;font:600 12px/1.2 var(--sans);letter-spacing:.13em;gap:20px}
+.ruler>span:nth-child(2){background:var(--line);height:1px;flex:1}
+.twin,.printPlate{padding:clamp(47px,6vw,88px) var(--g);grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:clamp(36px,6vw,96px)}
+h2{font-size:clamp(32px,3.2vw,52px);line-height:1.26;letter-spacing:-.038em;margin:17px 0 22px}
+:lang(en) h2{font-size:clamp(38px,3.6vw,57px);letter-spacing:-.04em;line-height:1.07}
+.twin p:not(.kicker):not(.cap):not(.fine),.printPlate p:not(.kicker){max-width:35em;line-height:1.83;font-size:clamp(15px,1.13vw,18px)}
+.frame{aspect-ratio:1.5;background:#183c33;overflow:hidden;border-radius:2px}
+.frame img{width:100%;height:100%;object-fit:contain}
+.cap{font-size:13px;margin-top:13px}
+.panelPhoto .cap{min-height:3.5em}
+.rows{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;row-gap:0;margin-top:24px}
+.rows button{display:flex;align-items:center;min-height:46px;border-top:1px solid var(--line);gap:10px;text-align:left;font-size:15px;padding:12px 4px}
+.rows b{font-size:11px;font-weight:500;color:#688378}
+.rows i{margin-left:auto;color:#9da89b;font-style:normal}
+.rows button[aria-pressed=true],.rows button:hover{color:var(--warm);border-color:var(--warm)}
+.rows button[aria-pressed=true] i{color:var(--warm)}
+.spec{background:#e4eae1;grid-template-columns:minmax(0,50fr) minmax(0,50fr)}
+.lift{max-width:520px;justify-self:center}
+.spec dl{margin:23px 0 18px;display:grid;grid-template-columns:1fr auto;font-size:15px;font-variant-numeric:tabular-nums;border-bottom:1px solid #beccbf}
+.spec dl>*{border-top:1px solid #beccbf;padding:10px 0}
+.spec dd{font-weight:600;text-align:right}
+.spec .rule,.shadow .rule{margin-top:22px}
+.printPlate{grid-template-columns:43fr 57fr;padding-block:56px;gap:8vw}
+.printPlate p:not(.kicker){color:var(--mute)}
+#plaque{display:block;width:100%;margin:0 0 20px;box-shadow:0 14px 18px -14px #6054398a;border-radius:5px}
+#inscription{font-family:var(--serif);letter-spacing:.084em}
+.naming{gap:12px;font-size:14px}
+.naming label{color:var(--mute)}
+.naming input,.brief textarea,.brief select{width:100%;padding:12px;background:#fffdf7;border:1px solid #b6c4b8;border-radius:3px}
+.naming input{flex:1;min-width:12px;line-height:1.32;font-size:16px}
+.naming button{background:var(--ink);color:white;padding:12px 15px;border-radius:3px}
+.shadow .left img,.files .photo img,.lift img{border-radius:3px}
+.shadow .left{background:#eee9da;overflow:hidden}
+.shadow .left img{width:100%;height:100%;aspect-ratio:1.1;object-fit:contain}
+.chips{flex-wrap:wrap;gap:10px;margin:26px 0 20px}
+.chips button{border:1px solid #acbbae;padding:9px 15px;border-radius:30px;font-size:14px}
+.chips button:hover,.chips button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.fit{background:#f1e7d5;grid-template-columns:48fr 52fr}
+.fit .controls{max-width:600px}
+.simulation{display:grid;place-items:center;align-self:stretch;background:#e4d8c4;border-radius:3px;overflow:hidden}
+#piece{width:min(91%,475px);display:block;touch-action:none;user-select:none;cursor:crosshair}
+#hint{pointer-events:none}
+#marker{cursor:grab}
+.fit input{height:24px}
+.fit .chips{margin-top:20px}
+.calc{gap:25px;justify-content:space-between;margin-top:14px;line-height:1.25;align-items:baseline}
+.value{font-size:18px;color:var(--warm);white-space:nowrap}
+.value strong{font:500 clamp(39px,3.5vw,62px)/1.11 var(--serif);font-variant-numeric:tabular-nums}
+.calc.good .value{color:var(--ink)}
+.calc #status{text-align:right;font-size:14px}
+#coords{display:grid;grid-template-columns:16px 1fr 60px;gap:8px 15px;align-items:center;font-size:14px;margin:19px 0}
+#coords output{font-variant-numeric:tabular-nums;text-align:right}
+.files{grid-template-columns:48fr 52fr}
+.files .fine{margin-top:18px;font-size:13px}
+.ask{background:var(--ink);grid-template-columns:minmax(0,46fr) minmax(0,54fr);color:var(--paper)}
+.ask .kicker{color:#e6c48f}
+.ask .fine{color:#d1ded3}
+.brief label{display:block;margin:0 0 5px;font-size:14px;color:#e8efde}
+.brief textarea,.brief select{font-size:16px;line-height:1.5;background:#f7f4e9;color:var(--ink)}
+.brief select{margin-bottom:18px}
+.brief textarea{resize:vertical;min-height:112px}
+.brief .actions{margin-top:15px}
+.brief .actions button{color:var(--ink);background:#eed9ac}
+.brief .actions button:hover{background:#fff3d8}
+.brief a:hover{color:#f2cf8c}
+#message{min-height:28px;font-size:13px;color:#f1d9ac}
+footer{min-height:105px;gap:40px;padding-block:28px}
+footer p{font-size:12px;color:var(--mute);line-height:1.65;text-align:center}
+footer>a:last-child{font-size:13px;white-space:nowrap}
+@media(max-width:1070px){
+ :root{--g:4.3vw}
+ .hero{grid-template-columns:40fr 60fr;gap:26px}
+ .hero .kicker{margin-bottom:18px;font-size:10.5px}
+ .hero .actions{gap:18px}
+ .lead{margin-top:19px}
+ .small{font-size:13.5px;margin-top:12px}
+ .twin{gap:4.4vw}
+ .rows{column-gap:10px}.rows button{font-size:14px;gap:6px}
+ .chips{gap:7px}.chips button{padding-inline:13px}
+ .naming label{display:none}
+}
+@media(max-width:830px){
+ :root{--g:6vw}
+ header{height:65px}
+ .brand{font-size:22px;gap:7px}.brand svg{width:28px}
+ nav a:not(.talk){display:none}
+ nav{margin-left:auto;margin-right:25px}
+ .hero,.twin,.printPlate{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:44px}
+ .hero{padding-top:31px;padding-bottom:32px;gap:22px}
+ .hero .story{display:contents}
+ .story .kicker{margin-bottom:-12px;font-size:11px}
+ .story h1{grid-row:2;font-size:clamp(46px,9vw,70px);margin:0}
+ .story h1 br{display:none} .story h1 br:after{content:" "}
+ .story .serif{display:none}
+ .viewer{grid-row:3}
+ .lead{font-size:20px!important;line-height:1.45;margin:0}
+ .lead br{display:none}
+ .small{font-size:14px;margin-top:-11px;max-width:580px}
+ .story .actions{margin-top:-3px}
+ .twin .panelPhoto,.shadow .left,.twin .lift,.twin .photo,.simulation{grid-row:2}
+ .panelPhoto .cap{min-height:0}
+ .twin p:not(.kicker){max-width:42em}
+ .rows{column-gap:16px}
+ .twin h2,.printPlate h2{font-size:clamp(30px,6vw,44px);margin:11px 0 16px}
+ .lift{max-width:100%;width:100%;background:#223a31}
+ .lift img{max-height:470px;object-fit:contain}
+ .simulation{grid-row:2}
+ #piece{width:min(80%,375px)}
+ .fit .controls{display:contents}
+ .controls .kicker{order:-2;margin-bottom:-12px}
+ .controls h2{order:-1;margin:0}
+ .controls p:not(.fine):not(.kicker){margin:-8px 0 -10px}
+ .fit .chips{margin:0}
+ .simulation{grid-row:4}
+ .calc{margin:0}
+ #coords{margin:-12px 0;}
+ .chips{margin:18px 0 14px}
+ .type{margin-top:8px}
+ footer{gap:22px;display:grid;grid-template-columns:1fr auto}
+ footer p{grid-row:2;grid-column:1 / -1;text-align:left}
+}
+@media(max-width:520px){
+ header .talk{font-size:13px}
+ .swap{font-size:13px}nav{margin-right:11px}
+ .brand{font-size:20px}
+ .brand svg{width:25px}
+ .turnbar{padding:10px 14px;gap:12px;font-size:12px}
+ #turnTag{left:12px;top:11px;font-size:10px}
+ .stage button{right:8px;top:8px;font-size:11.5px;padding:6px 10px}
+ .kicker{font-size:11.5px}
+ .hero{gap:21px}
+ .rows{column-gap:10px}.rows button{font-size:13.5px}
+ .chips button{font-size:13px;padding:9px 11px}
+ .small,.fine{font-size:13.5px}
+ .shadow .left img{background:#ede8db}
+ .actions{gap:19px}
+ .actions .primary,.actions button{padding:12px 18px}
+ .calc{gap:11px}
+ .calc #status{font-size:13px}
+ .naming input{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+ @page{size:portrait;margin:18mm}
+ body,html{width:auto;margin:0;padding:0;background:white!important}
+ body>*,main>*,.printPlate>div:not(.type),.type>*:not(#plaque):not(#cal){display:none!important}
+ body>main,main>.printPlate,.printPlate>.type,#cal{display:block!important;margin:0!important;padding:0!important}
+ svg#plaque{width:96mm!important;height:11mm!important;box-shadow:none;margin:0!important;border-radius:0}
+ #plaque rect{fill:white;stroke:#222}
+ #plaque text{fill:#000}#cal{font:10pt Arial!important}
+ #cal div{width:50mm;height:3mm;border:1px solid #000;border-bottom:0;margin:12mm 0 2mm;box-sizing:border-box}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol id="door-icon" viewBox="0 0 48 46"><path d="M6 43V21a18 18 0 0 1 36 0v22M6 21h36M24 21V3m0 18L11 8m13 13L37 8M13 30h22m-22 7h22M4 43h40" fill="none" stroke="currentColor" stroke-width="2.3"/></symbol></defs></svg>
+<header>
+ <a id="home" href="https://vanilla99.github.io/zh/" class="brand"><svg aria-hidden="true"><use href="#door-icon"/></svg>Vanilla99</a>
+ <nav><a href="#study"><span class="cn">校样</span><span class="us">Views</span></a><a href="#fit"><span class="cn">试摆垫柱</span><span class="us">Spacer test</span></a><a href="#files"><span class="cn">试件</span><span class="us">Samples</span></a><a class="talk" href="#ask"><span class="cn">定制咨询</span><span class="us">Enquire</span> <span>↗</span></a></nav>
+ <div class="swap" aria-label="Language"><button type="button" data-lang="zh">中</button><span>/</span><button type="button" data-lang="en">EN</button></div>
+</header>
+<main>
+<section class="hero">
+ <div class="story">
+  <p class="kicker"><span class="lozenge">◆</span><span class="cn">建筑纪念品　/　习作一号</span><span class="us">ARCHITECTURAL KEEPSAKES　/　01</span></p>
+  <h1><span class="cn">那扇绿门</span><span class="us">The Green <br>Door</span></h1>
+  <p class="serif cn">The Green Door</p>
+  <p class="lead"><span class="cn">六步台阶，推开一扇拱门。<br>把记忆中的家，放回书桌上。</span><span class="us">Six steps up to the front door. <br>A little of home, back on your desk.</span></p>
+  <p class="small"><span class="cn">从一张虚构住宅图出发，做成一栋 14 厘米的小楼和一幅镂空窗景。这里展示的都是数字样稿。</span><span class="us">One invented house became a 140 mm miniature and a cut-out silhouette. These are digital proofs, before fabrication.</span></p>
+  <div class="actions"><a class="primary" href="#ask"><span class="cn">我想定制</span><span class="us">Plan a keepsake</span> <span>↗</span></a><a class="rule" href="#files"><span class="cn">取免费试件</span><span class="us">Get samples</span> ↓</a></div>
+ </div>
+ <div class="viewer">
+   <div class="stage" id="stage">
+     <img src="hero.webp" alt="The ivory miniature on a walnut base · 象牙色小楼和胡桃木底座" width="1536" height="1024" fetchpriority="high" draggable="false" id="spin">
+     <video id="movie" controls playsinline preload="none" muted hidden src="turn.mp4" aria-label="14.5-second turntable and roof assembly"></video>
+     <button type="button" id="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l10 6-10 6Z"/></svg><span class="cn">看拆装</span><span class="us">Play</span>　14.5 s</button>
+     <button type="button" id="stop" hidden><span class="cn">回到转台</span><span class="us">Back to spin</span> ×</button>
+     <span id="turnTag">360°</span>
+   </div>
+   <div class="turnbar">
+    <label for="heading" id="dialLabel"><span class="cn">左右拖动看小楼</span><span class="us">Drag to turn</span></label>
+    <input type="range" min="0" max="71" value="0" step="1" id="heading">
+    <button type="button" id="reset" aria-label="Reset view"><span class="cn">复位</span><span class="us">Reset</span></button>
+   </div>
+ </div>
+</section>
+<div class="ruler"><span>01</span><span></span><span>140 MM　/　5.51 IN</span></div>
+<section class="study twin" id="study">
+ <div class="panelPhoto">
+  <div class="frame"><img id="plate" width="1320" height="880" src="source.webp" loading="lazy" alt="Fictional reference house / 虚构住宅"></div>
+  <p class="cap" id="plateCap"><span class="cn">01　虚构住宅，参考图由 ImageGen 生成。</span><span class="us">01　A fictional reference created with ImageGen.</span></p>
+ </div>
+ <div class="viewNotes">
+  <p class="kicker"><span class="cn">四面外观　/　校稿</span><span class="us">BEFORE THE FIRST PRINT</span></p>
+  <h2><span class="cn">你会先认出哪里？</span><span class="us">What makes it home?</span></h2>
+  <p><span class="cn">凸窗转了两道弯，门上是半圆的扇形窗，女儿墙上有三块菱形石饰。即使去掉颜色，也想保留这几个地方。</span><span class="us">A canted bay, the fanlight above the door, three little diamonds in the parapet. They’re the details to keep when all the colour is gone.</span></p>
+  <div class="rows" id="choice">
+   <button type="button" data-pic="source" aria-pressed="true"><b>01</b><span class="cn">对照原图</span><span class="us">Reference</span><i>↗</i></button>
+   <button type="button" data-pic="reference"><b>02</b><span class="cn">单色模型</span><span class="us">The miniature</span><i>↗</i></button>
+   <button type="button" data-pic="arch"><b>03</b><span class="cn">看门拱</span><span class="us">Doorway detail</span><i>↗</i></button>
+   <button type="button" data-pic="back"><b>04</b><span class="cn">后面怎么画</span><span class="us">Inferred rear</span><i>↗</i></button>
+   <button type="button" data-pic="cutaway"><b>05</b><span class="cn">拿掉屋顶</span><span class="us">Under the roof</span><i>↗</i></button>
+   <button type="button" data-pic="bottom"><b>06</b><span class="cn">翻看底面</span><span class="us">Mounting surface</span><i>↗</i></button>
+  </div>
+ </div>
+</section>
+<section class="spec twin">
+ <div>
+  <p class="kicker"><span class="cn">外壳　/　树脂打印设计</span><span class="us">SHELL STUDY　/　RESIN PRINTING</span></p>
+  <h2><span class="cn">屋顶可以拿下来。</span><span class="us">Lift the roof.</span></h2>
+  <p><span class="cn">不做室内，底部留空。可以选一体楼身，也可以把屋顶单独打印。先用小试件看窗格和榫边，再决定打印哪一版。</span><span class="us">An exterior shell, open underneath. Choose a single piece or a removable roof. Use a small test print to check the relief and the fit first.</span></p>
+  <dl><dt><span class="cn">最长边</span><span class="us">Longest edge</span></dt><dd>140.00 mm</dd><dt><span class="cn">定位边单侧预留</span><span class="us">Lip clearance per side</span></dt><dd>0.35 mm</dd><dt><span class="cn">一体版体积</span><span class="us">One-piece volume</span></dt><dd>257.06 cm³</dd><dt><span class="cn">两件合计体积</span><span class="us">Split version, total</span></dt><dd>259.20 cm³</dd></dl>
+  <p class="fine"><span class="cn">体积未计支撑和损耗。木座另配。几何检查不代替切片或实物验证。</span><span class="us">No allowance for supports or waste. Base shown separately. A geometric check does not replace slicing or a test print.</span></p>
+  <a id="pdf" href="house-zh.pdf" target="_blank" rel="noopener" class="rule"><span class="cn">看四页校样</span><span class="us">Four-page proof</span>　PDF ↗</a>
+ </div>
+ <div class="lift"><img src="open.webp" loading="lazy" width="840" height="960" alt="Removable roof above model / 屋顶分件"></div>
+</section>
+<section class="printPlate" id="name">
+ <div><p class="kicker"><span class="cn">铭牌  /  胡桃木底座</span><span class="us">PLAQUE  /  WALNUT PLINTH</span></p><h2><span class="cn">写给哪一年？</span><span class="us">Which year would you keep?</span></h2><p><span class="cn">在本机试一个名字或年份。点打印时只会印一条原尺寸铭牌和标尺。</span><span class="us">Try a name or a date on your device. The print sheet includes the actual-size plaque and a scale bar.</span></p></div>
+ <div class="type">
+    <svg id="plaque" viewBox="0 0 960 110" xmlns="http://www.w3.org/2000/svg" aria-label="Nameplate preview">
+     <defs><linearGradient id="bronze"><stop stop-color="#b58650"/><stop offset=".28" stop-color="#efd5a3"/><stop offset=".7" stop-color="#c59b5c"/><stop offset="1" stop-color="#e7c789"/></linearGradient></defs>
+     <rect x="2" y="2" width="956" height="106" rx="6" fill="url(#bronze)" stroke="#ae8d56" stroke-width="2"/>
+     <g stroke="#82592d" fill="none" stroke-width="2"><circle cx="65" cy="55" r="11.4"/><circle cx="895" cy="55" r="11.4"/></g>
+     <text id="inscription" x="480" y="56" dominant-baseline="central" text-anchor="middle" font-size="42" fill="#422c1d">THE GREEN DOOR</text>
+    </svg>
+    <div class="naming"><label for="nickname"><span class="cn">仅本机预览</span><span class="us">Local preview</span></label><input id="nickname" maxlength="30" value="THE GREEN DOOR" autocomplete="off" spellcheck="false"><button type="button" id="print"><span class="cn">打印</span><span class="us">Print</span> ↗</button></div>
+    <div class="cap"><span class="cn">按 100% 原尺寸打印，先量 50 mm 校准线。过长会缩小字高。</span><span class="us">Print at 100% and check the 50 mm mark. Longer lines shrink to fit.</span></div>
+    <div id="cal"><div></div>50 mm　|　96 × 11 mm　·　Vanilla99</div>
+ </div>
+</section>
+<div class="ruler"><span>02</span><span></span><span>180 × 197.97 MM</span></div>
+<section class="shadow twin">
+ <div class="left"><img width="1100" height="1000" src="frame.webp" id="board" loading="lazy" alt="Laser-cut silhouette in a wooden frame · 镂空纪念牌"></div>
+ <div class="viewNotes">
+   <p class="kicker"><span class="cn">平面版　/　激光切割</span><span class="us">ALTERNATIVE　/　LASER CUT</span></p>
+   <h2><span class="cn">让光穿过那扇窗。</span><span class="us">Let the light through.</span></h2>
+   <p><span class="cn">把两层砖楼压成一片。窗棂、扇形窗和台阶连在同一片材料上，离开背板 8 毫米，光线穿过时，墙上又多一排窗。</span><span class="us">The window frames, fanlight and stairs stay on one sheet. Lift it 8 mm off the backing and the windows cast a second row of shadows.</span></p>
+   <div class="chips" id="tints">
+    <button type="button" data-board="frame" aria-pressed="true"><span class="cn">墨绿</span><span class="us">Pine</span></button>
+    <button type="button" data-board="brass" aria-pressed="false"><span class="cn">黄铜</span><span class="us">Brass</span></button>
+    <button type="button" data-board="detail" aria-pressed="false"><span class="cn">近看</span><span class="us">Detail</span></button>
+   </div>
+   <p class="fine"><span class="cn">这里是渲染预览。DXF 和 SVG 共用 69 条闭合路径。切缝补偿和板厚应与加工方核对。</span><span class="us">Rendered study. Both DXF and SVG use the same 69 closed paths. Check stock and kerf with the shop.</span></p>
+   <a href="#fit" class="rule"><span class="cn">试摆一处支撑</span><span class="us">Place a spacer</span> ↓</a>
+ </div>
+</section>
+<section id="fit" class="twin fit">
+ <div class="simulation">
+   <svg id="piece" xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 64 77.95" aria-label="Arch test piece with adjustable spacer">
+    <path id="panel" fill="#144b3e" fill-rule="evenodd" d="M0,67.95L54,67.95L54,0L0,0Z M15.93,48.375L15.93,28.425L24.18,28.425L24.18,48.375Z M29.82,48.375L29.82,28.425L38.07,28.425L38.07,48.375Z M15.93,64.875L15.93,52.65L24.18,52.65L24.18,64.875Z M29.82,64.875L29.82,52.65L38.07,52.65L38.07,64.875Z M5.49,59.175L5.49,27.42L8.1,27.42L8.1,59.175Z M45.9,59.175L45.9,27.42L48.51,27.42L48.51,59.175Z M25.3541,5.9369L24.594,6.0189L23.8379,6.1316L23.087,6.2748L22.3425,6.4483L21.6057,6.6518L20.8776,6.885L20.1596,7.1474L19.4528,7.4386L18.7584,7.7583L18.0775,8.1057L17.4112,8.4805L16.7606,8.8819L16.1268,9.3093L15.5108,9.762L14.9136,10.2392L14.3363,10.7402L13.7797,11.2642L13.2447,11.8103L12.7323,12.3776L12.2433,12.9652L11.7784,13.572L11.3385,14.1972L10.9243,14.8397L10.5364,15.4984L10.1754,16.1723L9.8421,16.8602L9.5368,17.5611L9.2602,18.2737L9.0126,18.997L8.7945,19.7297L8.6063,20.4706L8.4481,21.2185L8.3204,21.9722L8.2233,22.7305L8.1569,23.492L8.1215,24.2556L5.3324,24.1826L5.3731,23.3062L5.4493,22.4321L5.5608,21.5618L5.7074,20.6968L5.8888,19.8384L6.1049,18.988L6.3552,18.1471L6.6394,17.317L6.9569,16.499L7.3072,15.6946L7.6898,14.9051L8.1041,14.1316L8.5493,13.3756L9.0247,12.6382L9.5296,11.9207L10.0632,11.2241L10.6244,10.5498L11.2126,9.8987L11.8265,9.2719L12.4654,8.6705L13.128,8.0954L13.8134,7.5477L14.5204,7.0281L15.2479,6.5376L15.9946,6.0769L16.7593,5.6468L17.5408,5.248L18.3378,4.8811L19.1491,4.5468L19.9731,4.2456L20.8087,3.9781L21.6544,3.7445L22.5089,3.5454L23.3708,3.381L24.2386,3.2516L25.1109,3.1575Z M45.8785,24.2556L45.8431,23.492L45.7767,22.7305L45.6796,21.9722L45.5519,21.2185L45.3937,20.4706L45.2055,19.7297L44.9874,18.997L44.7398,18.2737L44.4632,17.5611L44.1579,16.8602L43.8246,16.1723L43.4636,15.4984L43.0757,14.8397L42.6615,14.1972L42.2216,13.572L41.7567,12.9652L41.2677,12.3776L40.7553,11.8103L40.2203,11.2642L39.6637,10.7402L39.0864,10.2392L38.4892,9.762L37.8732,9.3093L37.2394,8.8819L36.5888,8.4805L35.9225,8.1057L35.2416,7.7583L34.5472,7.4386L33.8404,7.1474L33.1224,6.885L32.3943,6.6518L31.6575,6.4483L30.913,6.2748L30.1621,6.1316L29.406,6.0189L28.6459,5.9369L28.8891,3.1575L29.7614,3.2516L30.6292,3.381L31.4911,3.5454L32.3456,3.7445L33.1913,3.9781L34.0269,4.2456L34.8509,4.5468L35.6622,4.8811L36.4592,5.248L37.2407,5.6468L38.0054,6.0769L38.7521,6.5376L39.4796,7.0281L40.1866,7.5477L40.872,8.0954L41.5346,8.6705L42.1735,9.2719L42.7874,9.8987L43.3756,10.5498L43.9368,11.2241L44.4704,11.9207L44.9753,12.6382L45.4507,13.3756L45.8959,14.1316L46.3102,14.9051L46.6928,15.6946L47.0431,16.499L47.3606,17.317L47.6448,18.1471L47.8951,18.988L48.1112,19.8384L48.2926,20.6968L48.4392,21.5618L48.5507,22.4321L48.6269,23.3062L48.6676,24.1826Z M28.305,9.1911L28.3609,9.1947L29.0381,9.2689L29.7115,9.3725L30.3796,9.5054L31.0414,9.6674L31.6954,9.858L32.3405,10.077L32.9755,10.3239L33.5991,10.5983L34.2101,10.8996L34.8073,11.2273L35.3898,11.5807L35.9562,11.9592L36.5056,12.362L37.0369,12.7885L37.0791,12.8254L30.6835,19.2209L30.5705,19.1454L30.3227,18.995L30.0685,18.8555L29.8084,18.7273L29.5431,18.6105L29.2728,18.5055L28.9983,18.4123L28.7199,18.3311L28.4383,18.2622L28.305,18.2357Z M16.9631,12.7885L17.4944,12.362L18.0438,11.9592L18.6102,11.5807L19.1927,11.2273L19.7899,10.8996L20.4009,10.5983L21.0245,10.3239L21.6595,10.077L22.3046,9.858L22.9586,9.6674L23.6204,9.5054L24.2885,9.3725L24.9619,9.2689L25.6391,9.1947L25.695,9.1911L25.695,18.2357L25.5617,18.2622L25.2801,18.3311L25.0017,18.4123L24.7272,18.5055L24.4569,18.6105L24.1916,18.7273L23.9315,18.8555L23.6773,18.995L23.4295,19.1454L23.3165,19.2209L16.9209,12.8254Z M38.9246,14.6709L38.9615,14.7131L39.388,15.2444L39.7908,15.7938L40.1693,16.3602L40.5227,16.9427L40.8504,17.5399L41.1517,18.1509L41.4261,18.7745L41.673,19.4095L41.892,20.0546L42.0826,20.7086L42.2446,21.3704L42.3775,22.0385L42.4811,22.7119L42.5553,23.3891L42.5589,23.445L33.5143,23.445L33.4878,23.3117L33.4189,23.0301L33.3377,22.7517L33.2445,22.4772L33.1395,22.2069L33.0227,21.9416L32.8945,21.6815L32.755,21.4273L32.6046,21.1795L32.5291,21.0665Z M11.4447,23.3891L11.5189,22.7119L11.6225,22.0385L11.7554,21.3704L11.9174,20.7086L12.108,20.0546L12.327,19.4095L12.5739,18.7745L12.8483,18.1509L13.1496,17.5399L13.4773,16.9427L13.8307,16.3602L14.2092,15.7938L14.612,15.2444L15.0385,14.7131L15.0754,14.6709L21.4709,21.0665L21.3954,21.1795L21.245,21.4273L21.1055,21.6815L20.9773,21.9416L20.8605,22.2069L20.7555,22.4772L20.6623,22.7517L20.5811,23.0301L20.5122,23.3117L20.4857,23.445L11.4411,23.445Z"></path>
+    <g id="hint"><path id="shortest" fill="none" stroke="#faf7ee" stroke-width=".44" stroke-dasharray="1 .6"/><circle id="marker" r="3.75" fill="#f3ac55" fill-opacity=".72" stroke="#fffaf4" stroke-width=".28"/><circle id="pupil" r=".5" fill="#fff"/><circle id="edge" r=".68" stroke="#244238" stroke-width=".22" fill="#fffaf2"/></g>
+    <path d="M0 68.6v2M54 68.6v2M0 70h54" fill="none" stroke="currentColor" stroke-width=".13"/>
+    <text x="27" y="72.4" font-size="1.65" text-anchor="middle" fill="currentColor">54 mm</text>
+   </svg>
+ </div>
+ <div class="controls">
+  <p class="kicker"><span class="cn">动手试一试　/　正面投影</span><span class="us">INTERACTIVE　/　FRONT VIEW</span></p>
+  <h2><span class="cn">垫柱会露出来吗？</span><span class="us">Can you hide the spacer?</span></h2>
+  <p><span class="cn">把圆点拖到门拱的绿色部分。圆心藏住了，边缘还可能从窗里探出来。</span><span class="us">Drag the dot onto the green material. Its centre can be hidden while the edge still peeks through.</span></p>
+  <div class="chips" id="presets"><button type="button" data-place="bad"><span class="cn">露出一角</span><span class="us">Sticks out</span></button><button type="button" data-place="thin"><span class="cn">几乎贴边</span><span class="us">Tight fit</span></button><button type="button" data-place="good"><span class="cn">藏在左上</span><span class="us">Top left</span></button></div>
+  <div class="calc" aria-live="polite"><div class="value"><strong id="result">−1.98</strong> mm</div><span id="status"></span></div>
+  <div id="coords">
+    <label for="x">X</label><input type="range" min="0" max="54" step=".05" id="x" value="7"><output for="x" id="ox">7.00</output>
+    <label for="y">Y</label><input type="range" min="0" max="67.95" step=".05" id="y" value="7"><output for="y" id="oy">7.00</output>
+    <label for="dia">Ø</label><input type="range" min="3" max="12" step=".25" id="dia" value="7.50"><output for="dia" id="od">7.50</output>
+  </div>
+  <p class="fine"><span class="cn">从左下角起算，单位毫米。数值为圆心到最近切线的有符号距离减去半径。此处以余量 0.50 mm 为例，只看正面遮挡，未计切缝、斜视和承重。</span><span class="us">From bottom left, in mm. Signed distance to the nearest cut minus the radius. Example clearance target 0.50 mm. Front view only. No kerf, side view or load test.</span></p>
+ </div>
+</section>
+<section id="files" class="twin files">
+ <div><p class="kicker"><span class="cn">试一小块　/　免费下载</span><span class="us">A SMALL TEST　/　FREE SAMPLE</span></p>
+   <h2><span class="cn">先做一扇门。</span><span class="us">Start with the door.</span></h2>
+   <p><span class="cn">下载拱门细节、定位边和试切图，先用你自己的机器看效果。这里只给小样，完整楼体和整幅立面没有放进压缩包。</span><span class="us">Try a doorway relief, a pair of fit coupons and a small cut panel on your equipment. The sample omits the full house and the large silhouette.</span></p>
+   <div class="actions"><a class="primary" id="fileLink" href="Green-Door-Samples.zip" download="Green-Door-Samples.zip"><span class="cn">取试件</span><span class="us">Samples</span>　ZIP ↓</a><a class="rule" href="cover_check.py" id="codeLink" target="_blank" rel="noreferrer">Python ↗</a></div>
+   <p class="fine">STL　·　3MF　·　DXF　·　SVG<br><span class="cn">样片仅供个人或工作室内部试样，不含量产、转售或再分发许可。</span><span class="us">Sample geometry for personal or in-house evaluation. No resale, redistribution or production licence.</span></p>
+ </div>
+ <div class="photo"><img loading="lazy" src="samples.webp" width="1320" height="880" alt="Door relief, lip plug and frame, arch panel · 四个试件"></div>
+</section>
+<section class="ask twin" id="ask">
+ <div><p class="kicker"><span class="cn">按栋定制　/　数字文件</span><span class="us">BESPOKE DESIGN　/　DIGITAL FILES</span></p>
+   <h2><span class="cn">哪一处，<br>一眼就能认出来？</span><span class="us">Which detail would you keep?</span></h2>
+   <p><span class="cn">先说建筑类型、目标大小，以及你最想保留的细节。报价、工期、修改和用途另行确认。这里没有自动下单，也不寄送实物。</span><span class="us">Share the building type, target size and one detail to preserve. Price, timing, revisions and rights are agreed separately. No automatic orders or physical shipping.</span></p>
+ </div>
+ <div class="brief">
+  <label for="project"><span class="cn">想做哪一种？</span><span class="us">Which format?</span></label>
+  <select id="project"><option value="house">微缩房屋文件</option><option value="panel">单片镂空图</option><option value="pair">两种一起</option></select>
+  <label for="note"><span class="cn">咨询草稿，可以改写</span><span class="us">Edit the enquiry</span></label>
+  <textarea id="note" rows="4" spellcheck="false"></textarea>
+  <div class="actions"><button type="button" id="copy"><span class="cn">复制草稿</span><span class="us">Copy text</span></button><a class="rule" id="send" target="_blank" rel="noreferrer" href="https://github.com/Vanilla99/vanilla99.github.io/issues/new"><span class="cn">去 B 站作品页</span><span class="us">Open GitHub</span> ↗</a></div>
+  <div id="message" role="status"></div>
+  <p class="fine"><span class="cn">复制后由你自己发送。站内私信前先确认账号。不要在公开评论中放地址、照片或私人图纸。</span><span class="us">Nothing is sent here. GitHub issues are public. Leave out addresses, photos, plans and personal details.</span></p>
+ </div>
+</section>
+</main>
+<footer><a class="brand" id="lastHome" href="https://vanilla99.github.io/zh/"><svg aria-hidden="true"><use href="#door-icon"/></svg>Vanilla99</a>
+<p><span class="cn">原创概念与数模 · AI 辅助制作。参考图由 ImageGen 生成，三维画面由 Blender 渲染。</span><span class="us">An original, AI-assisted study. Fictional reference by ImageGen. Model views rendered in Blender.</span></p>
+<a href="#home"><span class="cn">回到顶部</span><span class="us">Top</span> ↑</a></footer>
+<script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id), group=(k)=>Array.from(document.querySelectorAll('button[data-'+k+']'));
+const files={"source":"source.webp","reference":"reference.webp","arch":"arch.webp","back":"back.webp","cutaway":"cutaway.webp","bottom":"bottom.webp","frame":"frame.webp","brass":"brass.webp","detail":"detail.webp"}, loops=[[[0.0,0.0],[54.0,0.0],[54.0,67.95],[0.0,67.95]],[[15.93,19.575],[15.93,39.525],[24.18,39.525],[24.18,19.575]],[[29.82,19.575],[29.82,39.525],[38.07,39.525],[38.07,19.575]],[[15.93,3.075],[15.93,15.3],[24.18,15.3],[24.18,3.075]],[[29.82,3.075],[29.82,15.3],[38.07,15.3],[38.07,3.075]],[[5.49,8.775],[5.49,40.53],[8.1,40.53],[8.1,8.775]],[[45.9,8.775],[45.9,40.53],[48.51,40.53],[48.51,8.775]],[[25.3541,62.0131],[24.594,61.9311],[23.8379,61.8184],[23.087,61.6752],[22.3425,61.5017],[21.6057,61.2982],[20.8776,61.065],[20.1596,60.8026],[19.4528,60.5114],[18.7584,60.1917],[18.0775,59.8443],[17.4112,59.4695],[16.7606,59.0681],[16.1268,58.6407],[15.5108,58.188],[14.9136,57.7108],[14.3363,57.2098],[13.7797,56.6858],[13.2447,56.1397],[12.7323,55.5724],[12.2433,54.9848],[11.7784,54.378],[11.3385,53.7528],[10.9243,53.1103],[10.5364,52.4516],[10.1754,51.7777],[9.8421,51.0898],[9.5368,50.3889],[9.2602,49.6763],[9.0126,48.953],[8.7945,48.2203],[8.6063,47.4794],[8.4481,46.7315],[8.3204,45.9778],[8.2233,45.2195],[8.1569,44.458],[8.1215,43.6944],[5.3324,43.7674],[5.3731,44.6438],[5.4493,45.5179],[5.5608,46.3882],[5.7074,47.2532],[5.8888,48.1116],[6.1049,48.962],[6.3552,49.8029],[6.6394,50.633],[6.9569,51.451],[7.3072,52.2554],[7.6898,53.0449],[8.1041,53.8184],[8.5493,54.5744],[9.0247,55.3118],[9.5296,56.0293],[10.0632,56.7259],[10.6244,57.4002],[11.2126,58.0513],[11.8265,58.6781],[12.4654,59.2795],[13.128,59.8546],[13.8134,60.4023],[14.5204,60.9219],[15.2479,61.4124],[15.9946,61.8731],[16.7593,62.3032],[17.5408,62.702],[18.3378,63.0689],[19.1491,63.4032],[19.9731,63.7044],[20.8087,63.9719],[21.6544,64.2055],[22.5089,64.4046],[23.3708,64.569],[24.2386,64.6984],[25.1109,64.7925]],[[45.8785,43.6944],[45.8431,44.458],[45.7767,45.2195],[45.6796,45.9778],[45.5519,46.7315],[45.3937,47.4794],[45.2055,48.2203],[44.9874,48.953],[44.7398,49.6763],[44.4632,50.3889],[44.1579,51.0898],[43.8246,51.7777],[43.4636,52.4516],[43.0757,53.1103],[42.6615,53.7528],[42.2216,54.378],[41.7567,54.9848],[41.2677,55.5724],[40.7553,56.1397],[40.2203,56.6858],[39.6637,57.2098],[39.0864,57.7108],[38.4892,58.188],[37.8732,58.6407],[37.2394,59.0681],[36.5888,59.4695],[35.9225,59.8443],[35.2416,60.1917],[34.5472,60.5114],[33.8404,60.8026],[33.1224,61.065],[32.3943,61.2982],[31.6575,61.5017],[30.913,61.6752],[30.1621,61.8184],[29.406,61.9311],[28.6459,62.0131],[28.8891,64.7925],[29.7614,64.6984],[30.6292,64.569],[31.4911,64.4046],[32.3456,64.2055],[33.1913,63.9719],[34.0269,63.7044],[34.8509,63.4032],[35.6622,63.0689],[36.4592,62.702],[37.2407,62.3032],[38.0054,61.8731],[38.7521,61.4124],[39.4796,60.9219],[40.1866,60.4023],[40.872,59.8546],[41.5346,59.2795],[42.1735,58.6781],[42.7874,58.0513],[43.3756,57.4002],[43.9368,56.7259],[44.4704,56.0293],[44.9753,55.3118],[45.4507,54.5744],[45.8959,53.8184],[46.3102,53.0449],[46.6928,52.2554],[47.0431,51.451],[47.3606,50.633],[47.6448,49.8029],[47.8951,48.962],[48.1112,48.1116],[48.2926,47.2532],[48.4392,46.3882],[48.5507,45.5179],[48.6269,44.6438],[48.6676,43.7674]],[[28.305,58.7589],[28.3609,58.7553],[29.0381,58.6811],[29.7115,58.5775],[30.3796,58.4446],[31.0414,58.2826],[31.6954,58.092],[32.3405,57.873],[32.9755,57.6261],[33.5991,57.3517],[34.2101,57.0504],[34.8073,56.7227],[35.3898,56.3693],[35.9562,55.9908],[36.5056,55.588],[37.0369,55.1615],[37.0791,55.1246],[30.6835,48.7291],[30.5705,48.8046],[30.3227,48.955],[30.0685,49.0945],[29.8084,49.2227],[29.5431,49.3395],[29.2728,49.4445],[28.9983,49.5377],[28.7199,49.6189],[28.4383,49.6878],[28.305,49.7143]],[[16.9631,55.1615],[17.4944,55.588],[18.0438,55.9908],[18.6102,56.3693],[19.1927,56.7227],[19.7899,57.0504],[20.4009,57.3517],[21.0245,57.6261],[21.6595,57.873],[22.3046,58.092],[22.9586,58.2826],[23.6204,58.4446],[24.2885,58.5775],[24.9619,58.6811],[25.6391,58.7553],[25.695,58.7589],[25.695,49.7143],[25.5617,49.6878],[25.2801,49.6189],[25.0017,49.5377],[24.7272,49.4445],[24.4569,49.3395],[24.1916,49.2227],[23.9315,49.0945],[23.6773,48.955],[23.4295,48.8046],[23.3165,48.7291],[16.9209,55.1246]],[[38.9246,53.2791],[38.9615,53.2369],[39.388,52.7056],[39.7908,52.1562],[40.1693,51.5898],[40.5227,51.0073],[40.8504,50.4101],[41.1517,49.7991],[41.4261,49.1755],[41.673,48.5405],[41.892,47.8954],[42.0826,47.2414],[42.2446,46.5796],[42.3775,45.9115],[42.4811,45.2381],[42.5553,44.5609],[42.5589,44.505],[33.5143,44.505],[33.4878,44.6383],[33.4189,44.9199],[33.3377,45.1983],[33.2445,45.4728],[33.1395,45.7431],[33.0227,46.0084],[32.8945,46.2685],[32.755,46.5227],[32.6046,46.7705],[32.5291,46.8835]],[[11.4447,44.5609],[11.5189,45.2381],[11.6225,45.9115],[11.7554,46.5796],[11.9174,47.2414],[12.108,47.8954],[12.327,48.5405],[12.5739,49.1755],[12.8483,49.7991],[13.1496,50.4101],[13.4773,51.0073],[13.8307,51.5898],[14.2092,52.1562],[14.612,52.7056],[15.0385,53.2369],[15.0754,53.2791],[21.4709,46.8835],[21.3954,46.7705],[21.245,46.5227],[21.1055,46.2685],[20.9773,46.0084],[20.8605,45.7431],[20.7555,45.4728],[20.6623,45.1983],[20.5811,44.9199],[20.5122,44.6383],[20.4857,44.505],[11.4411,44.505]]], reel=["roll/00.webp","roll/01.webp","roll/02.webp","roll/03.webp","roll/04.webp","roll/05.webp","roll/06.webp","roll/07.webp","roll/08.webp","roll/09.webp","roll/10.webp","roll/11.webp","roll/12.webp","roll/13.webp","roll/14.webp","roll/15.webp","roll/16.webp","roll/17.webp","roll/18.webp","roll/19.webp","roll/20.webp","roll/21.webp","roll/22.webp","roll/23.webp","roll/24.webp","roll/25.webp","roll/26.webp","roll/27.webp","roll/28.webp","roll/29.webp","roll/30.webp","roll/31.webp","roll/32.webp","roll/33.webp","roll/34.webp","roll/35.webp","roll/36.webp","roll/37.webp","roll/38.webp","roll/39.webp","roll/40.webp","roll/41.webp","roll/42.webp","roll/43.webp","roll/44.webp","roll/45.webp","roll/46.webp","roll/47.webp","roll/48.webp","roll/49.webp","roll/50.webp","roll/51.webp","roll/52.webp","roll/53.webp","roll/54.webp","roll/55.webp","roll/56.webp","roll/57.webp","roll/58.webp","roll/59.webp","roll/60.webp","roll/61.webp","roll/62.webp","roll/63.webp","roll/64.webp","roll/65.webp","roll/66.webp","roll/67.webp","roll/68.webp","roll/69.webp","roll/70.webp","roll/71.webp"];
+const ui={english:false, photo:'source', tint:'frame', angle:0, preset:'bad', auto:'', fresh:true};
+const cn=(zh,en)=>ui.english?en:zh;
+function highlight(k,v) { for(const b of group(k))b.setAttribute('aria-pressed',b.dataset[k]===v?'true':'false') }
+const captions={
+ source:['01　虚构住宅，参考图由 ImageGen 生成。','01　A fictional reference created with ImageGen.'],
+ reference:['02　去掉砖色，仍然看得见凸窗、台阶和拱门。','02　The bay, stairs and arch remain legible in a single colour.'],
+ arch:['03　拱门、扇形窗和砖缝都做进了网格。','03　The arch, fanlight and brick joints are part of the geometry.'],
+ back:['04　背面在原图里看不见。这里是设计推测。','04　The rear is an interpretation beyond the source view.'],
+ cutaway:['05　分件版从上方取下屋顶，内部留空。','05　The roof lifts off an empty shell.'],
+ bottom:['06　底面朝向镜头。木座及铭牌另配。','06　The underside. Plinth and plaque are separate.']
+};
+function picture(p) {
+ highlight('pic',p);ui.photo=p;const s=cn(...captions[p]);$('plateCap').textContent=s;
+ $('plate').alt=s.slice(3);if($('plate').getAttribute('src')!==files[p]) $('plate').src=files[p]
+}
+function tint(t) {
+ highlight('board',t);ui.tint=t;
+ if($('board').getAttribute('src')!==files[t])$('board').src=files[t];
+ $('board').alt=cn('镂空纪念牌','Laser-cut silhouette')+' · '+cn(...({frame:['墨绿','Pine'],brass:['黄铜','Brass'],detail:['转角细节','Detail']})[t]);
+}
+for(const b of group('pic'))b.onclick=()=>picture(b.dataset.pic);
+for(const b of group('board'))b.onclick=()=>tint(b.dataset.board);
+const movie=$('movie'), spin=$('spin'), dial=$('heading');
+let preloaded=false;
+function warm(){if(preloaded)return;preloaded=true; const order=Array.from({length:71},(_,i)=>(72+ui.angle+(i%2?1:-1)*(1+Math.floor(i/2)))%72);
+ const start=()=>{if(!order.length)return;let img=new Image();img.onload=img.onerror=start;img.src=reel[order.shift()]};start();start()}
+function player(on){
+ movie.hidden=$('stop').hidden=!on;spin.hidden=$('replay').hidden=$('turnTag').hidden=on;
+ if(on){movie.currentTime=0;movie.play().catch(()=>{})}else movie.pause()
+}
+function turn(i,pre=true){
+ if(!movie.hidden)player(false);
+ i=((i%72)+72)%72;ui.angle=i;dial.value=i;
+ if(spin.getAttribute('src')!==reel[i])spin.src=reel[i];
+ $('turnTag').textContent=String(i*5).padStart(3,'0')+'°';
+ dial.setAttribute('aria-valuetext',i*5+'°');if(pre)warm()
+}
+dial.oninput=()=>turn(+dial.value);$('reset').onclick=()=>turn(0,false);
+$('replay').onclick=()=>player(true);$('stop').onclick=()=>player(false);
+let startX=0,startI=0;
+spin.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;spin.setPointerCapture(e.pointerId);startX=e.clientX;startI=ui.angle;warm()};
+spin.onpointermove=e=>{if(spin.hasPointerCapture(e.pointerId))turn(startI+Math.round((e.clientX-startX)*72/spin.clientWidth))};
+spin.onpointerup=e=>{if(spin.hasPointerCapture(e.pointerId))spin.releasePointerCapture(e.pointerId)};
+function engrave(){const t=$('inscription');t.textContent=$('nickname').value.trim();t.setAttribute('font-size',42);const w=t.getComputedTextLength();if(w>744)t.setAttribute('font-size',42*744/w)}
+$('nickname').oninput=engrave;$('print').onclick=()=>{engrave();window.print()};document.fonts.ready.then(engrave);
+const offsets={bad:[7,7],thin:[5,5],good:[8,63]};
+const mark=(id,x,y)=>{$(id).setAttribute('cx',x);$(id).setAttribute('cy',67.95-y)};
+function measure(x,y,r){
+ let inside=false,d=Infinity,u=0,v=0;
+ for(const ring of loops){
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+   const [ax,ay]=ring[j],[bx,by]=ring[i],dx=bx-ax,dy=by-ay;
+   if((ay>y)!==(by>y)&&x<ax+(y-ay)*dx/dy)inside=!inside;
+   const t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1)));
+   const a=ax+t*dx,b=ay+t*dy,h=Math.hypot(x-a,y-b);
+   if(h<d){u=a;v=b;d=h}
+  }
+ }
+ inside=inside&&d>1e-9;
+ return {inside,u,v,c:(inside?d:-d)-r}
+}
+function refresh(key){
+ if(key!==undefined)ui.preset=key;
+ highlight('place',ui.preset);
+ const x=+$('x').value,y=+$('y').value,d=+$('dia').value;
+ for(const [id,a] of Object.entries({ox:x,oy:y,od:d}))$(id).value=a.toFixed(2);
+ const {inside,u,v,c}=measure(x,y,d*.5);
+ const safe=c>=.5-1e-8;
+ mark('edge',u,v);mark('marker',x,y);mark('pupil',x,y);
+ $('shortest').setAttribute('d','M'+x+' '+(67.95-y)+'L'+u+' '+(67.95-v));
+ $('marker').setAttribute('r',d/2);$('marker').setAttribute('fill',safe?'#72dacb':'#f5a548');
+ $('result').textContent=(c<0?'−':'+')+((Math.round((Math.abs(c)+1e-10)*100))/100).toFixed(2);
+ $('result').closest('.calc').classList.toggle('good',safe);
+ $('status').textContent=!inside?cn('圆心已落在切线或镂空处','Centre outside the material or on a cut'):safe?cn('正面能藏住，达到示例余量','Hidden with room to spare'):c< -1e-8?cn('边缘会露出来','Edge shows through'):cn('能遮住，但余量不足','Covered, with too little clearance')
+}
+for(const b of group('place'))b.onclick=()=>{const k=b.dataset.place,[x,y]=offsets[k];$('x').value=x;$('y').value=y;$('dia').value=7.5;refresh(k)};
+for(const a of ['x','y','dia'])$(a).oninput=()=>refresh('');
+const piece=$('piece');
+function locate(e){const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(piece.getScreenCTM().inverse());$('x').value=pt.x;$('y').value=67.95-pt.y;refresh('')}
+piece.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;piece.setPointerCapture(e.pointerId);locate(e)};
+piece.onpointermove=e=>{if(piece.hasPointerCapture(e.pointerId))locate(e)};
+piece.onpointerup=e=>{if(piece.hasPointerCapture(e.pointerId))piece.releasePointerCapture(e.pointerId)};
+const formats={house:['微缩房屋文件','Printable house model'],panel:['单片镂空图','Laser-cut silhouette'],pair:['两种一起','Both formats']};
+function draft(){
+ const note=$('note'),kind=$('project').value;
+ const label=cn(...formats[kind]);
+ const line=cn('想了解'+label+'的定制费用。建筑类型【 】，希望做成【 】厘米，最想保留【 】。现有参考资料【 】。请问还需要哪些尺寸？','Project: '+label+'. Building type [ ]. Target size [ ] cm. The detail I want to keep is [ ]. I have [ ] for reference. What dimensions would you need for an estimate?');
+ if(!note.value||note.value===ui.auto)note.value=line;
+ else if(ui.old&&note.value.includes(ui.old))note.value=note.value.replace(ui.old,label);
+ ui.old=label;ui.auto=line;$('message').textContent=''
+}
+$('project').onchange=draft;
+$('copy').onclick=async()=>{
+ const a=$('note');let ok=false;
+ if(!a.value.trim()){a.focus();return}
+ try{await navigator.clipboard.writeText(a.value);ok=true}catch{a.focus();a.select();try{ok=document.execCommand('copy')}catch{}}
+ $('message').textContent=ok?cn('已复制。还没有发送。','Copied. Nothing sent.'):cn('文字已选中，请手动复制。','Text selected. Copy it manually.')
+};
+function language(en,write=true) {
+ ui.english=en;const lang=en?'en':'zh';
+ document.documentElement.lang=en?'en':'zh-CN';highlight('lang',lang);
+ if(write&&location.protocol!=='file:'){const u=new URL(location);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}
+ document.title=cn('那扇绿门 · 微缩小楼与镂空纪念牌 | Vanilla99','The Green Door · Architectural miniatures & cut panels | Vanilla99');
+ $('pdf').href=cn('house-zh.pdf','house-en.pdf');
+ $('home').href=$('lastHome').href='https://vanilla99.github.io/'+cn('zh/','');
+ $('send').href=cn('https://www.bilibili.com/video/BV1Ea25z6Esn/','https://github.com/Vanilla99/vanilla99.github.io/issues/new');
+ for(const op of $('project').options)op.textContent=cn(...formats[op.value]);
+ picture(ui.photo);tint(ui.tint);draft();refresh();engrave()
+}
+for(const b of group('lang'))b.onclick=()=>language(b.dataset.lang==='en');
+language(document.documentElement.lang==='en',false);
+})();
+</script></body></html>
