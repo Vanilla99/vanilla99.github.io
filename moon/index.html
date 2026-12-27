@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf8f2">
+<title>借月 · Borrowed Moon — Vanilla99</title>
+<meta name="description" content="桌上立一座半拱桥，移动视线，让桥下的月亮变圆。原创钛金属摆件概念、三维动画和一张可打印纸样。Change the angle of a miniature moon bridge. An interactive concept for a titanium desk sculpture.">
+<link rel="canonical" href="https://vanilla99.github.io/moon/">
+<meta property="og:title" content="借月 · Borrowed Moon"><meta property="og:description" content="一座拱桥和它的倒影。Find the full moon in a miniature bridge."><meta property="og:type" content="website">
+<meta property="og:url" content="https://vanilla99.github.io/moon/"><meta property="og:image" content="https://vanilla99.github.io/moon/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='7' fill='%23142d40'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='none' stroke='%23dcb575' stroke-width='2'/%3E%3Cpath d='M2 16H30' stroke='%23faf8f2'/%3E%3C/svg%3E">
+<script>const langNow=()=>{let l=new URL(location.href).searchParams.get('lang');return (l==='zh'||l!=='en'&&(false||/^zh/i.test(navigator.language)))?'zh-CN':'en'};document.documentElement.lang=langNow()</script>
+<style>*{box-sizing:border-box}
+:root{--paper:#faf8f2;--ink:#192f40;--soft:#53636a;--warm:#8a5429;--sand:#edd9b7;--blue:#17374c;--sub:#cbd5d9;--line:#c9c7bd;--t:'Baskerville','Iowan Old Style','Times New Roman','Songti SC','STSong','Noto Serif CJK SC','SimSun',serif;--s:'Avenir Next','Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei',sans-serif;color-scheme:light}
+html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--s);text-rendering:optimizeLegibility}
+html:lang(zh) .us,html:lang(en) .cn,[hidden]{display:none!important}html:lang(zh){line-break:strict}
+button,input,textarea{color:inherit;font:inherit;margin:0;padding:0}button,a{touch-action:manipulation}a{color:inherit;text-decoration:none}button{background:transparent;border:none;cursor:pointer}button:not(#lang):hover,a:hover{color:var(--warm)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b67332;outline-offset:4px}
+img,video{display:block;width:100%;height:auto;object-fit:contain}img{background:#e3d6c8}h1,h2,p,figure,dl,dd{margin:0}h1,h2{font:normal clamp(30px,3.1vw,46px)/1.22 var(--t);letter-spacing:-.025em}html:lang(zh) h2{font-weight:600;letter-spacing:0;line-height:1.46}
+.wrap{width:min(89vw,1392px);margin:auto}.two{display:grid;gap:clamp(36px,6vw,108px);align-items:center;grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr)}
+.skip{position:absolute;top:-100px;left:22px;background:var(--ink);color:white;padding:6px 12px}.skip:focus{top:0}
+header,nav,.studio,footer{display:flex;justify-content:space-between;align-items:center}
+header{height:84px;border-bottom:1px solid var(--line)}.studio{gap:11px;font:24px var(--t);letter-spacing:-1px}.studio svg{width:42px;color:var(--warm)}nav{font-size:14px;gap:clamp(20px,3.7vw,62px)}nav a,#lang{display:grid;min-height:44px;align-items:center}#lang{font-size:14px}#lang span{padding:1px 2px;border-bottom:1px solid var(--ink)}
+.opening{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(294px,1fr);grid-template-areas:'img intro' 'img controls';align-items:center;padding:clamp(38px,5.8vw,96px) 0 clamp(50px,7.3vw,125px);column-gap:clamp(34px,5vw,96px);row-gap:clamp(28px,3.6vw,56px)}
+.intro{grid-area:intro;align-self:end}.stage{grid-area:img;position:relative;align-self:center}.controls{grid-area:controls;align-self:start;min-width:0}
+.viewport{position:relative;background:#ded2c4;aspect-ratio:1.65}.viewport img{width:100%;height:100%}#loading{position:absolute;right:12px;bottom:12px;border-radius:3px;font-size:12px;color:white;background:#172c3ddd;padding:5px 12px}
+.eyebrow{font-size:12px;display:flex;gap:12px;align-items:center;letter-spacing:.13em;font-weight:500;color:var(--warm);margin-bottom:17px}
+.eyebrow i{display:inline-block;position:relative;width:15px;height:15px;border-radius:50%;border:1px solid currentColor;background:linear-gradient(to top,currentColor 0 48%,transparent 48%)}
+h1{font-size:clamp(62px,5.55vw,92px);line-height:.97;letter-spacing:-.045em}
+html:lang(zh) h1{display:inline-block;font-size:clamp(66px,6vw,98px);font-weight:500;line-height:1.13;letter-spacing:.06em}
+.otherName{font:italic clamp(19px,1.7vw,29px)/1.25 var(--t);color:var(--warm);margin:12px 0 0}
+html:lang(zh) .otherName{font-size:clamp(20px,1.92vw,34px);margin:0}html:lang(en) .otherName{font-style:normal}
+.standfirst{margin-top:clamp(12px,1.85vw,32px);font:clamp(20px,1.63vw,27px)/1.5 var(--t);max-width:23em;text-wrap:pretty}
+html:lang(zh) .standfirst{font:normal clamp(15px,1.23vw,19px)/1.85 var(--s)}
+figcaption,.stats,.stops,.meta,.actions,.cta{display:flex;justify-content:space-between;align-items:center}
+figcaption,.stats{font:13px/1.5 var(--s);letter-spacing:.045em;color:var(--soft);font-variant-numeric:tabular-nums}
+figcaption{margin-top:14px}.stage figcaption{position:absolute;inset:auto 0 auto}
+.meta{gap:15px;align-items:baseline;font-size:16px;font-weight:500;border-top:1px solid var(--line);padding:clamp(12px,1.45vw,24px) 0 3px}
+output{display:inline-flex;align-items:baseline;gap:5px;font:17px var(--t);color:var(--warm)}output b{font:clamp(31px,2.56vw,42px)/1.15 var(--t);font-variant-numeric:lining-nums tabular-nums}
+input[type=range]{display:block;appearance:none;-webkit-appearance:none;cursor:ew-resize;border:0;outline-offset:2px;border-radius:0;background:transparent;width:100%;height:36px;accent-color:var(--warm);--progress:50%;--track:linear-gradient(to right,var(--warm) 0 var(--progress),#bfbdb3 var(--progress))}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--track)}input[type=range]::-moz-range-track{height:2px;background:var(--track)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;background:var(--warm);border:4px solid var(--paper);box-shadow:0 0 0 1px var(--warm);height:22px;width:22px;border-radius:50%;margin-top:-10px}
+input[type=range]::-moz-range-thumb{background:var(--warm);border:4px solid var(--paper);box-shadow:0 0 0 1px var(--warm);height:14px;width:14px;border-radius:50%}
+.stops{margin-top:-6px}.stops button{color:var(--soft);font-size:14px;min-height:39px;min-width:58px}.stops small{font-size:12px}.stops button:first-child{text-align:left}.stops button:last-child{text-align:right}.stops button[aria-pressed=true]{color:var(--warm);font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.result{font-size:16px;line-height:1.65;margin:12px 0 8px;min-height:3.3em}.stats{font-size:13px}.copy p:not(.eyebrow,.fine){margin:20px 0;max-width:32em;line-height:1.87;text-wrap:pretty}
+.fine{font-size:13px;line-height:1.78;color:var(--soft);margin-top:16px;text-wrap:pretty}
+.band{background:#142d40;color:#fbf6ea}.band .two,.finish,.paper .two,#enquire{padding-top:clamp(60px,7.4vw,122px);padding-bottom:clamp(60px,7.4vw,122px)}
+.band .eyebrow,.band a{color:#ebc383}.band .fine,.band figcaption{color:var(--sub)}.band a:hover{text-decoration:underline;color:white}.band dl{margin:28px 0 20px;font-size:14px}
+.band dl div{display:flex;gap:15px;align-items:baseline;justify-content:space-between;border-bottom:1px solid #ffffff35;padding:9px 0}.band dl div:first-child{border-top:1px solid #ffffff35}.band dt{color:var(--sub)}.band dd{text-align:right;white-space:nowrap}
+video{background:#0b1923;aspect-ratio:1.65}.finish{display:grid;align-items:center;gap:clamp(30px,4vw,65px) clamp(26px,3.6vw,62px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.finishPicture{grid-column:1;grid-row:1}.finish .copy{padding-left:4%}.choose,.choices{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}.choose button,.choices button,.actions button{display:flex;gap:9px;font-size:14px;align-items:center;padding:0 16px;border:1px solid var(--line);min-height:44px;white-space:nowrap}
+.choose button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+.choose i{height:14px;width:14px;background:#c38644;border-radius:50%;border:1px solid #956432}
+.choose button:nth-child(2) i{background:#26577a;border-color:#16364e}
+.paper{background:#eee9dd}.paper .two{grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr)}
+.cta{margin-top:26px;width:fit-content;min-height:52px;gap:17px;border-bottom:1px solid;justify-content:start}
+.cta small{font-size:12px;color:var(--soft)}.cta span:last-child{padding-left:24px;font-size:22px}.cite{text-decoration:underline;text-underline-offset:4px}
+#enquire{grid-template-columns:1fr 1fr;gap:clamp(48px,10vw,180px)}.inquiry{max-width:620px}.inquiry label{font-weight:500}.choices{margin:14px 0}.choices button[aria-pressed=true],.actions button{color:white;background:var(--blue);border-color:var(--blue)}
+.choices button[aria-pressed=true]:hover,.actions button:hover{color:white;background:var(--warm);border-color:var(--warm)}
+textarea{display:block;width:100%;padding:15px 16px;border:1px solid var(--line);font:16px/1.72 var(--s);resize:vertical;background:#fffefa;border-radius:0;min-height:140px}
+.actions{margin-top:12px;gap:10px;justify-content:start;font-size:14px}.actions a{padding:10px 14px;text-decoration:underline;text-underline-offset:5px}.actions button{justify-content:center;padding:0 24px}
+#feedback{font-size:13px;color:var(--warm)}#feedback:not(:empty){margin-top:10px}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--soft);font-size:13px;gap:20px}footer a{white-space:nowrap}
+@media(min-width:861px) and (max-width:1100px){
+ .wrap{width:92vw}.opening{grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);row-gap:22px;column-gap:28px}.two{gap:36px}
+ .standfirst{margin-top:12px}.intro .eyebrow{margin-bottom:8px}.meta{font-size:15px}.result{font-size:15px;margin-top:6px}
+}
+@media(max-width:860px){
+ .wrap{width:min(90vw,690px)}header{height:70px}.opening{grid-template-columns:1fr;grid-template-areas:'intro' 'img' 'controls';row-gap:22px;padding:42px 0 58px}
+ .intro h1,.intro .otherName,html:lang(zh) .intro .otherName{display:inline-block;margin:0}.intro h1{font-size:clamp(39px,8vw,64px)}
+ .intro h1 br{display:none}.intro h1 .us{word-spacing:0}
+ html:lang(zh) .intro h1{font-size:clamp(50px,9vw,72px)}
+ html:lang(zh) .intro .otherName{font-size:clamp(21px,4.5vw,31px);margin-left:12px}
+ html:lang(en) .intro .otherName{margin-left:15px;font-size:20px}
+ .standfirst,html:lang(zh) .standfirst{margin-top:7px;max-width:none}.intro .eyebrow{margin-bottom:10px}
+ .stage figcaption{position:static;margin-top:8px}.meta{padding-top:0;border-top:none}.controls{margin-top:-4px}.result{min-height:0;margin-top:12px}
+ .two,.paper .two,#enquire,.finish{grid-template-columns:minmax(0,1fr);gap:28px}.copy{max-width:600px}.finish .copy{padding:0;grid-row:1}.finish{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 16px}
+ .finishPicture,.finish .copy{grid-column:1/-1}.finishPicture{grid-row:2}.paper .copy{grid-row:1}.paper figure{grid-row:2}
+ .band .two,.finish,.paper .two,#enquire{padding-top:52px;padding-bottom:52px}.inquiry{max-width:none}.copy p:not(.eyebrow,.fine){max-width:100%;margin:14px 0}.two{align-items:start}
+ .eyebrow{margin-bottom:12px}footer span span{display:block}
+}
+@media(max-width:535px){
+ header{height:62px}.studio{font-size:21px;gap:8px}.studio svg{width:32px}.paperTop{display:none}nav,#lang{font-size:13px}nav{gap:24px}
+ .opening{padding:25px 0 38px;row-gap:17px}.eyebrow{font-size:11px}.eyebrow i{height:13px;width:13px}
+ .standfirst,.copy p:not(.eyebrow,.fine){font-size:15px}.standfirst{font-family:var(--s);line-height:1.7}
+ .result{font-size:15px;margin:8px 0 6px;min-height:3.3em}.stops button,.choose button,.choices button{min-height:42px}
+ .meta{font-size:15px}.stats,figcaption{font-size:12px;letter-spacing:0}.controls{margin-top:4px}html:lang(en) .intro .otherName{font-size:17px;margin-left:11px}
+ .choices,.choose{gap:8px}.choose button,.choices button{font-size:13px;padding:0 12px}.band dl{font-size:13px}
+ h2{font-size:29px}.moving figcaption{gap:10px;flex-wrap:wrap}
+ footer{font-size:12px;align-items:start}footer p>span{display:block}footer a{padding:7px 0}
+}
+@media(max-width:390px){
+ html:lang(en) .intro h1{font-size:10vw}html:lang(en) .intro .otherName{font-size:14px}
+ .studio svg{width:29px}nav{gap:15px}.choices button,.choose button{gap:5px;padding:0 10px}.actions button{padding:0 12px}
+ .intro h1{font-size:44px}.standfirst{font-size:14px}.cta{gap:12px}.actions a{padding:10px 6px}.band dl{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+ nav,.inquiry,.stops,input[type=range],#feedback,.choices,.choose,.actions,.skip,footer a{display:none}body{background:white}.two,.opening,.finish{break-inside:avoid;padding:24px 0}
+}
+.optics{padding-bottom:clamp(36px,5.5vw,100px);margin-top:clamp(-48px,-3.5vw,-18px)}.optics summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-block:1px solid #a59e8b;padding:18px 0;font-size:clamp(17px,1.5vw,22px)}
+.optics summary::-webkit-details-marker{display:none}.optics summary b{font:29px var(--t);line-height:1;color:var(--warm)}.optics[open] summary b{transform:rotate(45deg)}
+.tool,.inputs,.tool dl>div,.toolLinks{display:flex;justify-content:space-between;gap:16px}.tool{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(25px,6vw,88px);align-items:center;padding:34px 0}
+.tool h3,.notes h3{font:clamp(24px,2.4vw,35px)/1.35 var(--t);margin:0 0 10px}.inputs{padding:20px 0 8px}.inputs label{display:flex;flex-direction:column;gap:6px;justify-content:space-between;width:100%;min-width:0;font-size:14px}
+.inputs input{min-width:0;width:100%;padding:7px 10px;background:var(--paper);border:1px solid #999789;border-radius:0;font-size:17px}
+.tool dl>div{align-items:baseline;margin:7px 0;border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}.tool dd{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+#problem{margin-top:12px;color:#8c3210}#restore{color:var(--warm);font-size:14px;min-height:42px}
+.sample svg{background:var(--paper);width:100%;aspect-ratio:400/222;display:block}.toolLinks{margin-top:14px;justify-content:flex-start;gap:14px 24px;flex-wrap:wrap}.toolLinks a{cursor:pointer;text-decoration:underline;text-underline-offset:5px;font-size:15px}.toolLinks a[aria-disabled=true]{opacity:.5;pointer-events:none}
+.notes{border-top:1px solid var(--line);padding-top:28px}.notes p{max-width:76ch;text-wrap:pretty;line-height:1.85;margin-top:10px}.notes .eq{font:italic 21px/1.7 var(--t);color:var(--warm)}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.optics{margin-top:0}.notes,.tool,.toolLinks a{font-size:15px}}
+@media(max-width:440px){.inputs{gap:8px}.inputs label{font-size:13px}.optics summary{font-size:16px}.inputs input{padding:8px 6px}.tool dl>div{font-size:14px}}
+</style>
+</head>
+<body>
+<a href="#scene" class="skip"><span class="cn">看作品</span><span class="us">Skip to the piece</span></a>
+<header class="wrap">
+ <a class="studio" id="home" href="https://vanilla99.github.io/zh/"><svg viewBox="0 0 56 36" aria-hidden="true"><circle r="14" cx="28" cy="18" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 18H55 M10 23H46 M22 28H34" stroke="currentColor" stroke-width="1.4"/></svg>Vanilla99</a>
+ <nav><a class="paperTop" href="#paper"><span class="cn">试纸样</span><span class="us">Paper model</span></a><a href="#enquire"><span class="cn">委托设计</span><span class="us">Commission</span></a><button id="lang" type="button"><span lang="en" class="cn">EN</span><span class="us" lang="zh-CN">中文</span></button></nav>
+</header>
+<main>
+<section class="opening wrap" id="scene" aria-labelledby="title">
+ <div class="intro">
+  <p class="eyebrow"><i></i><span class="cn">案头摆件　/　钛金属概念</span><span class="us">DESK OBJECT　/　TITANIUM STUDY</span></p>
+  <h1 id="title"><span class="cn">借月</span><span class="us">Borrowed <br>Moon</span></h1>
+  <div class="otherName"><span class="cn" lang="en">Borrowed Moon</span><span class="us" lang="zh-CN">借 月</span></div>
+  <p class="standfirst"><span class="cn">桥只造了一半。另一半，向镜面借。</span><span class="us">Only half the moon is metal. The mirror lends the rest.</span></p>
+ </div>
+ <figure class="stage">
+  <div class="viewport"><img id="view" alt="月桥和镜中倒影" src="h/36.webp" width="1320" height="800" fetchpriority="high"><span id="loading" hidden></span></div>
+  <figcaption><span><span class="cn">三维渲染　·　正面</span><span class="us">3D render　·　front view</span></span><span id="posCount" aria-hidden="true">10 / 19</span></figcaption>
+ </figure>
+ <div class="controls">
+  <div class="meta"><label for="height"><span class="cn">拖动，抬高或降低视线</span><span class="us">Move your eye level</span></label><output for="height" id="readout"><b id="cm">36</b> cm</output></div>
+  <input type="range" min="18" max="54" step="2" value="36" id="height">
+  <div class="stops"><button type="button" data-h="18">18 <small>cm</small></button><button type="button" data-h="36" aria-pressed="true">36 <small>cm</small></button><button type="button" data-h="54">54 <small>cm</small></button></div>
+  <p class="result" id="caption" aria-live="polite"><span class="cn">桥孔和倒影刚好合成一轮近圆的月亮。</span><span class="us">The arch and its reflection meet in an almost perfect circle.</span></p>
+  <div class="stats"><span><span class="cn">距桥水平 48 cm</span><span class="us">48 cm from the bridge</span></span><span><span class="cn">俯角</span><span class="us">Angle</span> <span id="deg">36.9°</span></span></div>
+ </div>
+</section>
+<section class="band" aria-labelledby="parts">
+ <div class="wrap two">
+  <div class="copy">
+   <p class="eyebrow"><i></i><span class="cn">拆开一座桥</span><span class="us">IN FOUR PIECES</span></p>
+   <h2 id="parts"><span class="cn">月亮藏在哪儿？</span><span class="us">Where’s the moon?</span></h2>
+   <p><span class="cn">把金色的桥片提起来，整轮月亮就消失了。镜台上只有四道浅槽，前两道托起桥，后两道分别留给山和亭。</span><span class="us">Lift the golden span and the whole moon vanishes. Four blind slots interrupt the mirror. Two hold the bridge and the other two hold a ridge and a pavilion.</span></p>
+   <dl><div><dt><span class="cn">整件尺寸</span><span class="us">Overall</span></dt><dd>172 × 96 × 52.8 mm</dd></div><div><dt><span class="cn">拟用材料</span><span class="us">Proposed material</span></dt><dd><span class="cn">工业纯钛 Gr. 2</span><span class="us">Grade 2 titanium</span></dd></div><div><dt><span class="cn">模型估重</span><span class="us">Calculated mass</span></dt><dd>≈ 406 g</dd></div></dl>
+   <p class="fine"><span class="cn">按实体体积估算，未计胶和表面处理。动画用分解动作展示结构，实物拟粘接固定。</span><span class="us">Calculated from solid volumes before bonding or finishing. The exploded view shows the layout. The proposed joints are bonded.</span></p>
+  </div>
+  <figure class="moving">
+   <video id="motion" muted playsinline controls preload="none" width="1650" height="1000" poster="up.webp" src="moon.mp4"></video>
+   <figcaption><span><span class="cn">视角与拆装　·　无声</span><span class="us">Sightline & assembly　·　silent</span></span><a href="moon.mp4" download><span class="cn">下载演示</span><span class="us">Download film</span> ↓</a></figcaption>
+  </figure>
+ </div>
+</section>
+<section class="wrap finish" aria-labelledby="finishTitle">
+ <div class="copy">
+  <p class="eyebrow"><i></i><span class="cn">表面与纹样</span><span class="us">COLOUR & LINE</span></p>
+  <h2 id="finishTitle"><span class="cn">山和桥，换一次颜色。</span><span class="us">A change of light.</span></h2>
+  <p><span class="cn">山脊刻成起伏的细线，桥面沿着弧度分出一块块拱石。设想把两种颜色都做在钛的表面，先用小片看光泽，再定山与桥的颜色。</span><span class="us">Fine lines trace the ridges. Short strokes mark out the stones of the arch. Two proposed finishes use the same geometry. The next step would be to compare anodised test pieces in daylight.</span></p>
+  <div class="choose"><button type="button" data-color="center_night" aria-pressed="true"><i></i><span class="cn">金桥青山</span><span class="us">Gold span</span></button><button type="button" data-color="center_ink_night" aria-pressed="false"><i></i><span class="cn">青桥金山</span><span class="us">Indigo span</span></button></div>
+  <p class="fine"><span class="cn">配色为渲染示意，未做实物色样。</span><span class="us">Colour studies only. No physical samples have been made.</span></p>
+ </div>
+ <figure class="finishPicture"><img id="colour" width="1452" height="880" src="center_night.webp" loading="lazy" alt="金色桥片和蓝色山峰"></figure>
+ <figure class="detail"><img width="1452" height="880" loading="lazy" src="arc.webp" alt="" role="presentation"><figcaption><span class="cn">拱顶的分石线</span><span class="us">Lines along the arch</span></figcaption></figure>
+ <figure class="detail"><img width="1452" height="880" loading="lazy" src="peaks.webp" alt="" role="presentation"><figcaption><span class="cn">亭檐与水纹</span><span class="us">Pavilion and ripples</span></figcaption></figure>
+</section>
+<section id="paper" class="paper">
+ <div class="wrap two">
+  <figure><img width="1452" height="880" loading="lazy" src="desk.webp" alt="" role="presentation"></figure>
+  <div class="copy">
+   <p class="eyebrow"><i></i><span class="cn">桌上实验</span><span class="us">PAPER MODEL</span></p>
+   <h2><span class="cn">一张纸，一面镜子。</span><span class="us">Try it with a mirror.</span></h2>
+   <p><span class="cn">把纸桥按原大打印，剪下，折好两个底脚，立在一面平放的镜子上。让眼睛离桥水平约 48 厘米，再慢慢抬头，看倒影什么时候把桥孔补成圆。</span><span class="us">Print at actual size. Cut out the paper arch, fold its feet and stand it on a flat mirror. Start 48 cm away horizontally. Slowly raise your eyes until the opening looks round.</span></p>
+   <a id="pdf" class="cta" href="arch.pdf" target="_blank" rel="noopener"><span class="cn">取一张纸样</span><span class="us">Get the paper arch</span> <small>PDF · A4</small><span aria-hidden="true">↓</span></a>
+   <p class="fine"><span class="cn">灵感来自</span><span class="us">Inspired by the</span> <a class="cite" href="https://www.nabunken.go.jp/org/bunka/jgd/pages/FullMoonBridge.html" rel="noreferrer" target="_blank"><span class="cn">园林里借倒影成圆的月桥</span><span class="us">reflection of a moon bridge</span></a><span class="cn">。桥、山与亭均为独立造型。</span><span class="us">. The bridge, hills and pavilion are original forms.</span></p>
+  </div>
+ </div>
+ <details id="optics" class="wrap optics">
+  <summary><span><span class="cn">做自己的纸桥　/　计算拱高</span><span class="us">Design your own arch　/　Rise calculator</span></span><b aria-hidden="true">+</b></summary>
+  <div class="tool">
+   <div>
+    <h3><span class="cn">从哪儿看最圆？</span><span class="us">Where will you sit?</span></h3>
+    <p><span class="cn">输入毫米数。这里只算单孔纸桥，改数值不会改变上方的摆件。</span><span class="us">All inputs are in millimetres. This separate one-arch study leaves the sculpture above unchanged.</span></p>
+    <div class="inputs">
+     <label><span class="cn">桥孔净宽</span><span class="us">Opening width</span> <input id="clear" type="number" inputmode="decimal" min="5" max="130" step="any" required value="44.8"></label>
+     <label><span class="cn">水平距离</span><span class="us">Distance</span> <input id="distance" type="number" inputmode="decimal" min="120" max="2000" step="any" required value="480"></label>
+     <label><span class="cn">眼睛高出镜面</span><span class="us">Eye height</span> <input id="high" type="number" inputmode="decimal" min="10" max="1800" step="any" required value="360"></label>
+    </div>
+    <p id="problem" role="alert" hidden></p>
+    <div id="calc" aria-live="polite">
+     <dl>
+      <div><dt><span class="cn">理想拱高</span><span class="us">Pinhole rise</span></dt><dd id="precise"></dd></div>
+      <div><dt><span class="cn">按俯角粗算</span><span class="us">Simple estimate</span></dt><dd id="rough"></dd></div>
+      <div><dt><span class="cn">镜面向前至少留</span><span class="us">Mirror towards you</span></dt><dd id="near"></dd></div>
+      <div><dt><span class="cn">镜面向后至少留</span><span class="us">Mirror behind arch</span></dt><dd id="far"></dd></div>
+     </dl>
+    </div>
+    <button type="button" id="restore"><span class="cn">恢复示例</span><span class="us">Reset example</span> ↺</button>
+   </div>
+   <div class="sample">
+    <svg viewBox="0 0 400 222" id="example" aria-hidden="true"></svg>
+    <p class="fine"><span class="cn">实线是纸桥轮廓，虚线是正半圆。导出文件含单孔轮廓，无底脚。</span><span class="us">The solid outline is the paper model. The dashed line shows a semicircle. The SVG contains just the outline, without feet.</span></p>
+    <div class="toolLinks"><a id="export" download="paper-arch.svg"><span class="cn">保存轮廓</span><span class="us">Save outline</span> · SVG ↓</a><a href="arch_demo.py" download="arch_demo.py"><span class="cn">独立示例</span><span class="us">Python example</span> · CadQuery ↓</a></div>
+   </div>
+  </div>
+  <div class="notes">
+   <h3><span class="cn">从拱到圆</span><span class="us">A note on projection</span></h3>
+   <p><span class="cn">设半宽为 a，水平距离为 d，眼睛比镜面高 h，令 L = √(d² + h²)，c = d / L，k = h / L²。按俯角粗算的拱高为 a / c。把桥面上的点和它的倒影一起做透视投影，可以把深度的变化也算进去。</span><span class="us">Let a be half the width, d the horizontal distance and h the eye height. Write L = √(d² + h²), c = d / L and k = h / L². The simple estimate a / c accounts for the viewing angle. Projecting the arch and its virtual reflection also accounts for the change in depth.</span></p>
+   <p class="eq">u = x / (1 − kz)　　v = cz / (1 − kz)<br>b = a / √(c² + a²k²)</p>
+   <p><span class="cn">这里的 b 是理想拱高。镜面在 z = 0，眼睛正对孔底中心。把 x²/a² + z²/b² = 1 代入后，取 u² 和 v² 的系数相等，投影轮廓就是圆。示例结果约 27.989 毫米，摆件取 28 毫米。</span><span class="us">Here b is the rise for an ideal pinhole view. The mirror is at z = 0. Aim at the midpoint of the opening at mirror level. Substitute the ellipse x²/a² + z²/b² = 1 and match the coefficients of u² and v² to get a circle. The example gives 27.989 mm. The sculpture uses 28 mm.</span></p>
+   <p class="fine"><span class="cn">所需前后距离从同一薄片位置起算，只覆盖内弧倒影和穿过拱顶的视线，向上取整至 0.1 毫米。未计纸厚、外轮廓、支撑或折脚，也未计真实镜面的厚度。离线版的 Python 示例是同文件夹里的独立文件。</span><span class="us">Mirror distances are rounded up to 0.1 mm from the same thin plane for the reflected inner arc and the sightline through its crown. They exclude the outer profile, feet, material thickness and real mirror construction. Offline, the Python example lives next to the page.</span></p>
+  </div>
+ </details>
+
+</section>
+<section id="enquire" class="wrap two">
+ <div class="copy">
+  <p class="eyebrow"><i></i><span class="cn">付费设计咨询</span><span class="us">PAID COMMISSIONS</span></p>
+  <h2><span class="cn">想把哪处风景，<br>放到桌上？</span><span class="us">Which view would<br>you keep on a desk?</span></h2>
+  <p><span class="cn">可以先从一座桥、一条街或一栋熟悉的房子开始。按项目商定概念图、可编辑模型或演示动画。</span><span class="us">A bridge, a street or a house you know by heart. Start with a concept study, an editable model or a short product film.</span></p>
+  <a class="cta" href="study.pdf" target="_blank" rel="noopener"><span class="cn">查看四页提案</span><span class="us">View study in Chinese</span> <small>PDF · 1.5 MB</small><span aria-hidden="true">↗</span></a>
+  <p class="fine"><span class="cn">《借月》是独立设计练习，尚未打样，暂不出售实物。费用、交期与使用权另议。</span><span class="us">Borrowed Moon is an independent study with no physical prototype for sale. Fees, timing and rights need a separate agreement.</span></p>
+ </div>
+ <div class="inquiry">
+  <label for="msg"><span class="cn">选一个起点，改成你的需求</span><span class="us">Choose a starting point and edit the note</span></label>
+  <div class="choices"><button type="button" data-ask="0" aria-pressed="true"><span class="cn">概念图</span><span class="us">Concept</span></button><button type="button" data-ask="1" aria-pressed="false"><span class="cn">三维模型</span><span class="us">Model</span></button><button type="button" data-ask="2" aria-pressed="false"><span class="cn">短片</span><span class="us">Film</span></button></div>
+  <textarea id="msg" rows="5" spellcheck="true"></textarea>
+  <div class="actions"><button type="button" id="copy"><span class="cn">复制这段话</span><span class="us">Copy note</span></button><a id="out" rel="noreferrer" target="_blank" href="https://www.bilibili.com/video/BV1Ea25z6Esn/"><span class="cn">去 B 站作品页</span><span class="us">Open GitHub</span> ↗</a></div>
+  <p id="feedback" role="status" aria-live="polite"></p>
+  <p class="fine"><span class="cn">打开作品页后点作者头像，选「发消息」，粘贴文字。这里不会发送或保存你的内容。</span><span class="us">Paste the note into a new GitHub issue. Issues are public. Leave out addresses and private details. Nothing is sent or stored here.</span></p>
+ </div>
+</section>
+</main>
+<footer class="wrap">
+ <p>© Vanilla99　<span><span class="cn">独立概念 · 三维渲染 · AI 辅助</span><span class="us">Independent concept · 3D renders · AI-assisted</span></span></p>
+ <a href="#scene"><span class="cn">回到月桥</span><span class="us">Back to the bridge</span> ↑</a>
+</footer>
+<script>'use strict';
+const $=id=>document.getElementById(id), each=(key,fn)=>document.querySelectorAll(key).forEach(fn);
+const zh=()=>document.documentElement.lang==='zh-CN', pick=(a,b)=>zh()?a:b;
+const handle=$('height'), main=$('view'), colour=$('colour'), msg=$('msg'), film=$('motion');
+const source={"18": "h/18.webp", "20": "h/20.webp", "22": "h/22.webp", "24": "h/24.webp", "26": "h/26.webp", "28": "h/28.webp", "30": "h/30.webp", "32": "h/32.webp", "34": "h/34.webp", "36": "h/36.webp", "38": "h/38.webp", "40": "h/40.webp", "42": "h/42.webp", "44": "h/44.webp", "46": "h/46.webp", "48": "h/48.webp", "50": "h/50.webp", "52": "h/52.webp", "54": "h/54.webp", "center_night": "center_night.webp", "center_ink_night": "center_ink_night.webp"};
+let state={h:36,finish:'center_night',kind:0}, draft={}, attempts=0, timer=0;
+let queue=[],working=false,done=new Map();
+function desc(v){
+ if(v<=24)return pick('视线很低，镜台前沿截住了月亮的下半部。','Low down, the near edge of the mirror cuts off the reflection.');
+ if(v<=32)return pick('倒影开始接上了。桥孔里还能看到镜台的后沿。','The reflection joins up. You may still see the far edge through the opening.');
+ if(v<36)return pick('两道弧线已经相接，月亮还稍微高了一点。','The two curves meet. The moon is still a little taller than it is wide.');
+ if(v===36)return pick('桥孔和倒影合成了一轮近圆的月亮。','The arch and its reflection meet in an almost perfect circle.');
+ if(v<44)return pick('越过了最圆的位置，月亮开始变扁。','Just past the roundest point, the moon starts to flatten.');
+ return pick('从上面俯看，月亮被压成了横向的椭圆。','From higher up, the moon looks like a wide oval.');
+}
+function take(key,priority='low'){
+ if(!done.has(key)){
+  const im=new Image();im.fetchPriority=priority;
+  const p=new Promise((res,rej)=>{im.onload=()=>res(im);im.onerror=()=>rej(new Error('image'));im.src=source[key]});
+  done.set(key,p);p.catch(()=>done.delete(key));
+ }
+ return done.get(key);
+}
+function preload(){
+ if(working||navigator.connection?.saveData)return;
+ queue=Object.keys(source).filter(k=>Number(k)&&!done.has(k)).sort((a,b)=>Math.abs(a-state.h)-Math.abs(b-state.h));
+ working=true;
+ (async()=>{while(queue.length){try{await take(queue.shift())}catch{}}working=false})();
+}
+async function showView(h){
+ let n=++attempts;state.h=h;handle.value=h;clearTimeout(timer);
+ const indicator=$('loading');indicator.hidden=true;
+ handle.style.setProperty('--progress',String((h-18)/36*100)+'%');
+ handle.setAttribute('aria-valuetext',h+pick(' 厘米',' centimetres'));$('cm').textContent=h;
+ $('deg').textContent=(Math.atan(h/48)*180/Math.PI).toFixed(1)+'°';
+ each('[data-h]',b=>b.setAttribute('aria-pressed',+b.dataset.h===h));
+ timer=setTimeout(()=>{if(n===attempts){indicator.hidden=false;indicator.textContent=pick('正在载入视角…','Loading angle…')}},150);
+ try{
+  const im=await take(h,'high');
+  if(n!==attempts)return;
+  clearTimeout(timer);indicator.hidden=true;
+  main.src=im.src;main.alt=pick('视线高出镜面 '+h+' 厘米，'+desc(h),'Eye level '+h+' cm above the mirror. '+desc(h));
+  $('posCount').textContent=String((h-16)/2).padStart(2,'0')+' / 19';
+  $('caption').textContent=desc(h);
+ }catch{
+  if(n!==attempts)return;clearTimeout(timer);indicator.hidden=false;indicator.textContent=pick('新视角暂未载入','View unavailable');
+  $('caption').textContent=pick('请稍后重新选择这个高度。','Try selecting this height again in a moment.');
+ }
+}
+function showFinish(id){
+ state.finish=id;
+ const gold=id==='center_night';
+ colour.src=source[id];colour.alt=gold?pick('金桥青山','A golden bridge and indigo hills'):pick('青桥金山','An indigo bridge with golden hills');
+ each('[data-color]',b=>b.setAttribute('aria-pressed',b.dataset.color===id));
+}
+function keynote(){return document.documentElement.lang+state.kind}
+function getNote(){
+ const texts=pick([
+  '你好，看过《借月》。我们想把〔一处风景〕做成〔送给谁的纪念品〕，想先付费做一张概念图。请问该准备哪些参考，费用和修改范围怎么定？',
+  '你好，我们有〔照片或草图〕，想把〔主题〕做成约〔尺寸〕的〔材质〕摆件。能先讨论付费建模、交付格式和打样分工吗？',
+  '你好，我们有〔产品模型或设计图〕，想用一段三维短片演示〔一个具体动作〕，放在〔平台或现场〕。可以先聊付费试做吗？'
+ ],[
+  'Hi Vanilla99, I saw Borrowed Moon. I’d like a paid concept study of [a place] as a keepsake for [an occasion]. What references would help, and what would a first sketch and one revision cost?',
+  'Hi Vanilla99, I have [reference photos or drawings] for a [size and material] miniature. Could we discuss fees, editable 3D formats and who would arrange a physical sample?',
+  'Hi Vanilla99, I have [a product model or drawings] and would like to show [one motion] in a short 3D film for [platform or event]. Can we discuss a paid trial?'
+ ]);
+ return draft[keynote()]??texts[state.kind];
+}
+function topic(i){
+ state.kind=i;msg.value=getNote();$('feedback').textContent='';
+ each('[data-ask]',b=>b.setAttribute('aria-pressed',+b.dataset.ask===i));
+}
+function localise(){
+ $('home').href='https://vanilla99.github.io/'+pick('zh/','');
+ $('out').href=pick('https://www.bilibili.com/video/BV1Ea25z6Esn/','https://github.com/Vanilla99/vanilla99.github.io/issues/new');
+ $('lang').setAttribute('aria-label',pick('Switch to English','切换为中文'));
+ film.setAttribute('aria-label',pick('11 秒无声动画。视线升高，月桥与两片山升起再落回镜台。','In this 11 second silent film, the camera rises. The bridge and both hills lift off the base, then settle into place.'));
+ showView(state.h);showFinish(state.finish);topic(state.kind);
+}
+$('lang').onclick=()=>{
+ const lang=zh()?'en':'zh-CN';document.documentElement.lang=lang;
+ if(location.protocol.startsWith('http')){
+  const url=new URL(location.href);url.searchParams.set('lang',zh()?'zh':'en');history.replaceState(null,'',url);
+ }
+ localise();
+};
+handle.addEventListener('input',()=>{showView(+handle.value);preload()});
+handle.addEventListener('pointerdown',preload);
+handle.addEventListener('focus',preload);
+each('[data-h]',b=>b.onclick=()=>{showView(+b.dataset.h);preload()});
+each('[data-color]',b=>b.onclick=()=>showFinish(b.dataset.color));
+each('[data-ask]',b=>b.onclick=()=>topic(+b.dataset.ask));
+msg.addEventListener('input',()=>{draft[keynote()]=msg.value;$('feedback').textContent=''});
+$('copy').onclick=async()=>{
+ const val=msg.value;
+ if(!val.trim()){msg.focus();return}
+ let ok=false;
+ try{await navigator.clipboard.writeText(val);ok=true}
+ catch{msg.focus();msg.select();try{ok=document.execCommand('copy')}catch{}}
+ $('feedback').textContent=ok?pick('已复制，尚未发送。','Copied. Nothing has been sent.'):pick('已选中文字，请手动复制。','Text selected. Copy it manually.');
+};
+localise();
+if(!navigator.connection?.saveData)window.addEventListener('load',()=>{
+ ['18','54','34','38'].forEach(k=>take(k).catch(()=>{}));
+});
+
+function measure(){
+ const controls=['clear','distance','high'].map($);
+ const [width,d,h]=controls.map(i=>i.valueAsNumber),a=width/2,L=Math.hypot(d,h);
+ const c=d/L,k=h/(L*L),b=a/Math.hypot(c,a*k),w=width+36,z=b+9;
+ function alertMsg(text){
+  $('problem').textContent=text;$('problem').hidden=!text;$('calc').hidden=!!text;
+  $('export').setAttribute('aria-disabled',String(!!text));
+  if(text){$('example').replaceChildren();$('export').removeAttribute('href')}
+ }
+ for(let i of controls){
+  if(!i.validity.valid){
+   let nm=i.labels[0].querySelector(zh()?'.cn':'.us').textContent;alertMsg(pick(nm+'应在 '+i.min+' 至 '+i.max+' 毫米之间。','Enter '+nm.toLowerCase()+' between '+i.min+' and '+i.max+' mm.'));return
+  }
+ }
+ if(h<=b){alertMsg(pick('眼睛需要高于拱顶。请提高视线，或减小桥孔宽度。','Your eye must be above the opening. Raise the eye height or reduce the width.'));return}
+ if(z>260){alertMsg(pick('这个比例的拱高超过了纸样范围。请缩小孔宽或增加距离。','Too tall for this sheet. Reduce the width or increase the distance.'));return}
+ alertMsg('');
+ $('precise').textContent=b.toFixed(3)+' mm';$('rough').textContent=(a/c).toFixed(3)+' mm';
+ const roundUp=n=>(Math.ceil(n*10)/10).toFixed(1)+' mm';
+ $('near').textContent=roundUp(d*b/(h+b));$('far').textContent=roundUp(d*b/(h-b));
+ const r=n=>+n.toFixed(5);
+ const outline='M0 0 H'+r(w)+' V'+r(z)+' H'+r(w-18)+' A'+r(a)+' '+r(b)+' 0 0 0 18 '+r(z)+' H0 Z';
+ const path='<path d="'+outline+'" stroke="#162e42" stroke-width=".22"';
+ let output='<svg xmlns="http://www.w3.org/2000/svg" width="'+r(w+4)+'mm" height="'+r(z+4)+'mm" viewBox="-2 -2 '+r(w+4)+' '+r(z+4)+'">'+path+' fill="none"/></svg>';
+ $('export').href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(output);
+ let scale=Math.min(340/w,173/z);
+ $('example').innerHTML='<g transform="translate('+r(200-w*scale/2)+' '+r(108-z*scale/2)+') scale('+r(scale)+')">'+path+' fill="#edd4ac"/><path d="M18 '+r(z)+' A'+r(a)+' '+r(a)+' 0 0 1 '+r(w-18)+' '+r(z)+'" fill="none" stroke-width="1.3" vector-effect="non-scaling-stroke" stroke-dasharray="4 3" stroke="#8a5429"/></g>';
+}
+['clear','distance','high'].forEach(id=>$(id).addEventListener('input',measure));
+$('restore').onclick=()=>{['clear','distance','high'].forEach(id=>$(id).value=$(id).defaultValue);measure()};
+$('lang').addEventListener('click',measure);measure();
+function anchor(){if(location.hash==='#optics'){$('optics').open=true;requestAnimationFrame(()=>$('optics').scrollIntoView({behavior:'instant'}))}}
+window.addEventListener('hashchange',anchor);anchor();
+</script>
+</body>
+</html>

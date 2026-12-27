@@ -8,6 +8,7 @@
  const choices={
   motion:draft.value,
   model:s('I have dimensions for a product. Can we start with a paid test showing one assembly step? What files, fee and lead time would that involve?','我有一份产品尺寸，想演示一个装配步骤。能否先付费试做？想了解需要的文件、报价和时间。'),
+  object:s('I saw Borrowed Moon. I’d like a keepsake of a local landmark. What references would you need for a paid study, and what would the first concept and a revision cost?','我看过《借月》，想做一款带地方特色的纪念品。可以先付费做一张概念图吗？想了解需要哪些参考、报价和修改范围。'),
   edit:s('I have product footage for a vertical video. Could you quote a short paid edit and outline the files you need, timing and revisions?','我有一组产品实拍，想做一支竖屏短片。可以付费试剪一段吗？想了解素材要求、报价、时间和修改次数。'),
   homes:s('I have footage for a vertical property tour. What would a paid sample covering one room cost? What source files would you need, and when could it be ready?','我想把一组房产横拍素材剪成竖屏。可以先付费试剪一个房间吗？想了解素材要求、报价和时间。'),
   stage:s('I need an awards reveal for an event screen. Could you quote a paid test with fictional names for one award? Which screen specs do you need?','我想做一组颁奖大屏。可以先用虚构名单付费试做一个奖项吗？需要哪些屏幕参数，怎么报价，多久能看样片？'),
