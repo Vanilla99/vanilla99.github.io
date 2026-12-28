@@ -24,7 +24,8 @@
   selected=value;kind.value=value;
   draft.value=choices[value];el('copystatus').textContent='';
  }
- if(new URLSearchParams(location.search).get('project')==='puppet'&&location.hash==='#brief')choose('puppet');
+ const requested=new URLSearchParams(location.search).get('project');
+ if(location.hash==='#brief'&&Object.prototype.hasOwnProperty.call(choices,requested))choose(requested);
  kind.addEventListener('change',()=>choose(kind.value));
  draft.addEventListener('input',()=>{el('copystatus').textContent=''});
  el('copy').addEventListener('click',async()=>{
@@ -41,7 +42,7 @@
  window.addEventListener('hashchange',revealCredits);revealCredits();
  document.querySelector('a[href="#credits"]').addEventListener('click',()=>credits.open=true);
  el('language').addEventListener('click',function(){
-    if(location.hash==='#brief' && selected==='puppet')this.search='?project=puppet';
+    if(location.hash==='#brief')this.search='?project='+encodeURIComponent(selected);
     if(location.hash && document.getElementById(location.hash.slice(1))) this.hash=location.hash
  });
  function teardown(){
