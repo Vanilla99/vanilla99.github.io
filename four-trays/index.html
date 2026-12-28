@@ -308,6 +308,7 @@ td.lack{font-weight:700;color:var(--hot)}
       <button id="positions" class="quiet"><span class="zh">逐格坐标 CSV</span><span class="en">Cell map CSV</span></button>
     </div>
     <p class="caseLink"><a id="goSeven" href="https://vanilla99.github.io/four-trays/seven/?lang=zh" target="_blank" rel="noreferrer"><span class="zh">差一颗豆，换哪里？试拼小橘猫</span><span class="en">One bead short? Try eight swaps</span> <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></p>
+    <p class="caseLink"><a id="goShades" href="https://vanilla99.github.io/four-trays/shades/?lang=zh" target="_blank" rel="noreferrer"><span class="zh">A25 能替成 A3 吗？对照三张色卡</span><span class="en">Would A3 work for A25? Compare three charts</span> <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></p>
     <button id="makeOrder" class="quiet beacon"><span class="zh">四块板按顺序核库存 · Red Skill</span><span class="en">Check parts in panel order · JSON</span> ↗</button>
     <div id="exports" hidden aria-live="polite">
       <div><strong><span class="zh">本次生成</span><span class="en">Exported files</span></strong><button id="forget" class="quiet"><span class="zh">清空记录</span><span class="en">Clear</span></button></div>
@@ -1272,6 +1273,7 @@ function updateLanguage(){
   $('home').href='https://vanilla99.github.io/'+(en?'':'zh/');
   document.title=say('拼够 · 按库存分四板制作拼图','Four Trays · Printable mosaic maker with inventory limits');
   $('goCharm').href='https://vanilla99.github.io/four-trays/charm/?lang='+(en?'en':'zh');
+  $('goShades').href='https://vanilla99.github.io/four-trays/shades/?lang='+(en?'en':'zh');
   $('goSeven').href='https://vanilla99.github.io/four-trays/seven/?lang='+(en?'en':'zh');
   if(palettes.custom)$('palette').querySelector('[value=custom]').textContent=say('我的色卡','My palette');
   if(report){renderSummary();refreshTable();reflect()}
