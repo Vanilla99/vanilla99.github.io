@@ -216,6 +216,8 @@ td.lack{font-weight:700;color:var(--hot)}
 @media(max-width:560px){#filterbar input{font-size:14px}}
 #sheetText{font:12px/1.55 var(--num);height:37dvh;white-space:pre}
 #exports li button{font-weight:450;text-decoration:underline;text-underline-offset:4px;font-size:12px}
+
+.caseLink{margin-top:12px;font-size:14px;font-weight:580;color:var(--green)}.caseLink a{display:inline-flex;align-items:center;gap:6px}.caseLink svg{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -298,6 +300,7 @@ td.lack{font-weight:700;color:var(--hot)}
       <button id="piece" class="quiet" hidden></button>
       <button id="positions" class="quiet"><span class="zh">逐格坐标 CSV</span><span class="en">Cell map CSV</span></button>
     </div>
+    <p class="caseLink"><a id="goSeven" href="https://vanilla99.github.io/four-trays/seven/?lang=zh" target="_blank" rel="noreferrer"><span class="zh">差一颗豆，换哪里？试拼小橘猫</span><span class="en">One bead short? Try eight swaps</span> <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></p>
     <div id="exports" hidden aria-live="polite">
       <div><strong><span class="zh">本次生成</span><span class="en">Exported files</span></strong><button id="forget" class="quiet"><span class="zh">清空记录</span><span class="en">Clear</span></button></div>
       <ul id="recent"></ul>
@@ -1241,6 +1244,7 @@ function updateLanguage(){
   $('toast').hidden=true;labelFiles();$('filter').placeholder=say('搜色号','Code');
   $('home').href='https://vanilla99.github.io/'+(en?'':'zh/');
   document.title=say('拼够 · 按库存分四板制作拼图','Four Trays · Printable mosaic maker with inventory limits');
+  $('goSeven').href='https://vanilla99.github.io/four-trays/seven/?lang='+(en?'en':'zh');
   if(palettes.custom)$('palette').querySelector('[value=custom]').textContent=say('我的色卡','My palette');
   if(report){renderSummary();refreshTable();reflect()}
 }
