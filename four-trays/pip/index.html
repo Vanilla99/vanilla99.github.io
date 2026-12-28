@@ -40,7 +40,7 @@ video{display:block;width:100%;height:100%;object-fit:cover;border-radius:inheri
   <div class="intro">
    <div class="eyebrow"><i></i> 木偶短片 <span>·</span> 00:22 <span>·</span> 9∶16</div>
    <h1>爪子，<br>抬一下<span>。</span></h1>
-   <p class="lead">只差一颗 B11，小猫的眼睛就拼好了。<br>我把手边两种绿色的豆子都试了一遍。</p>
+   <p class="lead">只差一颗 B11，小猫的眼睛就拼好了。<br>手边只剩 B26 和 B25，我都试了一遍。</p>
    <div class="actions">
     <button class="mainbtn" id="playButton"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.7q0-1.8 1.8-.7l9.2 5.7q1.7 1.2 0 2.5L4.8 15q-1.8 1-1.8-.7Z"/></svg><span id="playLabel">播放短片</span></button>
     <a class="under" href="#desk">自己抬抬看 <span>↓</span></a>
@@ -58,7 +58,10 @@ video{display:block;width:100%;height:100%;object-fit:cover;border-radius:inheri
    <p class="label">01 &nbsp; / &nbsp; 镜头里的小工具</p>
    <h2>拼豆替色盘</h2>
    <p>把缺的那一颗圈起来。补 B26，它就和上面那颗连成一片。试试 B25，又和右边那颗有点色差。小样只有 11 × 9 格，真正落豆前，还要拿实物比一比。</p>
-
+   <div id="swap" style="margin-top:20px;line-height:1.72">
+<b>拼豆替色盘 · 0.9 元买断</b><div style="font-size:15px;margin-bottom:6px">网页试玩免费。想按手里的色号筛选、摆出自己图里的几颗豆子，可以在小红书购买。</div>
+<div style="font-size:15px;font-weight:650;text-underline-offset:4px"><a href="https://www.xiaohongshu.com/s/posterbackup?bgimg=https%3A%2F%2Fsns-redskillhub-s1.xhscdn.com%2Fred_app_image%2F1040g4m83299qm22lju4g5osccan7reusknu4f6g%3Fsign%3Dc0513994cc944db2e676c599281ea858%26t%3D6d1341c4&amp;deeplink=xhsdiscover%3A%2F%2FminiTool%2F6b31d4fabdb4550015fd64f0" rel="noreferrer" target="_blank">小红书分享页 ↗</a>　<a href="xhsdiscover://miniTool/6b31d4fabdb4550015fd64f0" rel="noreferrer">App 内打开 ↗</a></div>
+<details style="margin-top:9px"><summary style="cursor:pointer;font-size:14px">用手机扫码</summary><img src="data:image/png;base64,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" width="219" height="219" alt="拼豆替色盘的小红书入口二维码" style="display:block;background:white;border-radius:6px;max-width:100%;height:auto"></details></div>
   </div>
   <div class="comparison">
    <div><span>上下一样</span><span>左右有色差</span></div>
@@ -100,7 +103,7 @@ video{display:block;width:100%;height:100%;object-fit:cover;border-radius:inheri
    <p>AI 辅助制作，合成配音，音效为程序模拟。MARD 221 用社区参考色，未与品牌合作。 <a href="credits.txt">来源与许可 ↗</a></p>
    </details>
    <details><summary>看文字版</summary><p>咦？我那颗 B11 呢？</p><p>先试试，只补一颗。</p><p>B26？跟上面这颗连一块儿了。</p><p>换 B25 呢？嗯……右边的绿，深了一点。</p><p>先存张卡，拿真豆比一比。</p><p>等会儿。爪子，抬一下。</p><p>好啊！原来在你这儿！</p><p><a href="pip-zh.srt" download>下载字幕 · SRT ↓</a></p></details>
-   <a href="https://vanilla99.github.io/four-trays/seven/?lang=zh#eye" class="arrow">另一只 48 × 48 的猫，免费试两种绿 ↗</a>
+   <a href="https://vanilla99.github.io/four-trays/seven/?lang=zh#eye" class="arrow">另一只 48 × 48 的猫，免费试两种替色 ↗</a>
   </div>
  </section>
 </main>
