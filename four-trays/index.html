@@ -1275,9 +1275,9 @@ click('credits',()=>{
   $('terms').textContent=ASSET.terms
 });
 click('ask',()=>{
-  const href=say('https://www.bilibili.com/video/BV1Ea25z6Esn/','https://github.com/Vanilla99/vanilla99.github.io/issues/new');
+  const href=say('https://www.bilibili.com/video/BV19B2Wz4EKm/','https://github.com/Vanilla99/vanilla99.github.io/issues/new');
   modal(say('试做一套店里的图纸','Ask for one paid sample'),'<p>'+
-    say('可先商量色号、拼板尺寸、分袋清单和纸张版式。在 B 站打开作者作品，点击头像，选择“发消息”。先说规格就可以，别发客户照片或名单。','Start with the palette, panel sizes, packing list and print layout. GitHub issues are public. Leave out customer details, photos, private pricing and contact information.')+
+    say('可先商量色号、拼板尺寸、分袋清单和纸张版式。在 B 站打开《拼豆缺一颗》，点击作者头像，选择“发消息”。先说规格就可以，别发客户照片或名单。','Start with the palette, panel sizes, packing list and print layout. GitHub issues are public. Leave out customer details, photos, private pricing and contact information.')+
     '</p><textarea id="inquiry" aria-label="需求 / Brief"></textarea><div><button class="dialogAction" id="copyBrief">'+say('复制文字','Copy text')+'</button><a class="call" href="'+href+'" target="_blank" rel="noreferrer">'+say('打开作者作品 ↗','Open GitHub ↗')+'</a></div><p>'+say('不会自动发送。价格、交付和使用范围另行确认。','Nothing is sent automatically. Scope, fee and timing are agreed separately.')+'</p>');
   $('inquiry').value=say('你好，我在试用拼够。想询问一套定制图纸的试做费用。色卡有 __ 色，每板 __ × __ 格，共 __ 板。希望交付 __ 。能否先用示例图核对效果和费用？',
      'I’d like to discuss a paid sample for a kit with __ colours, __ panels of __ × __ cells, and a __ packing list. Could we start with a public sample design?');
