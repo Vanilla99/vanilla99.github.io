@@ -222,6 +222,8 @@ td.lack{font-weight:700;color:var(--hot)}
 #makeOrder{display:inline-flex;justify-content:flex-start;align-items:center;min-height:40px;color:var(--green);font-size:14px;font-weight:580;text-align:left;white-space:normal;padding:3px 0;text-underline-offset:4px;text-decoration:underline}
 @media(max-width:810px){#makeOrder{order:9;width:100%;margin:0}}
 #dialogBody p{overflow-wrap:anywhere}
+#goCharm{display:flex;gap:5px;align-items:center;max-width:100%;line-height:1.5;color:var(--green);font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#goCharm svg{flex:none;width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -266,6 +268,7 @@ td.lack{font-weight:700;color:var(--hot)}
       <h1><span class="zh">一张照片，四块拼图</span><span class="en">One photo, four trays</span></h1>
       <p><span class="zh">每板 24 × 24，四张合成一幅。照片留在本机。</span><span class="en">Four 24 × 24 panels. Your photo stays on this device.</span></p>
     </div>
+    <a id="goCharm" href="https://vanilla99.github.io/four-trays/charm/?lang=zh"><span class="zh">做钥匙扣或冰箱贴？换成单板 17–35 格</span><span class="en">Keyring or magnet? Try one board, 17–35 pegs</span> <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
     <div class="inputrow">
       <img id="mini" src="apricot.webp" width="70" height="70" alt="">
       <div class="selectImage">
@@ -1268,6 +1271,7 @@ function updateLanguage(){
   $('toast').hidden=true;labelFiles();$('filter').placeholder=say('搜色号','Code');
   $('home').href='https://vanilla99.github.io/'+(en?'':'zh/');
   document.title=say('拼够 · 按库存分四板制作拼图','Four Trays · Printable mosaic maker with inventory limits');
+  $('goCharm').href='https://vanilla99.github.io/four-trays/charm/?lang='+(en?'en':'zh');
   $('goSeven').href='https://vanilla99.github.io/four-trays/seven/?lang='+(en?'en':'zh');
   if(palettes.custom)$('palette').querySelector('[value=custom]').textContent=say('我的色卡','My palette');
   if(report){renderSummary();refreshTable();reflect()}
