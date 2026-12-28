@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six switches, twenty-four routes · Making Pinebell Post</title>
+<meta name="description" content="How four letters, six wooden switches, and 64 board layouts became a 72-puzzle game in two languages.">
+<link rel="icon" href="../brand.svg"><style>
+*{box-sizing:border-box}body{background:#fdf6e4;color:#133d32;margin:0;font:18px/1.63 system-ui,-apple-system,sans-serif}article{max-width:776px;margin:0 auto;padding:44px 24px 82px}a{color:#a53319;text-underline-offset:.22em}header,nav,aside{display:flex;align-items:center;gap:16px;justify-content:space-between}header{border-bottom:1px dashed #526c53;padding-bottom:24px}header a{display:flex;align-items:center;gap:12px}nav{padding-top:35px}header a:first-child{color:inherit;text-decoration:none;font:700 21px Georgia,serif}header img{height:38px}h1,h2{font:600 clamp(38px,6vw,62px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:46px 0 22px}h2{font-size:clamp(27px,5vw,36px)}figure{margin:26px 0}figure img{width:100%;display:block;border-radius:10px}figcaption{font-size:15px;line-height:1.53;margin-top:10px;color:#526252}aside{padding:20px;border-radius:18px;background:#143f34;justify-content:center;color:#fed582;font-size:1.4em}aside img{width:19%;height:auto}small{font-size:15px;line-height:1.6;display:block}#meta{margin-top:42px;padding:21px 0 4px;border-top:1px solid #acb6a0}nav a,header a{font-size:15px}strong{color:#953018}</style>
+<article>
+<header><a href="../?lang=en"><img src="../brand.svg" alt=""> Pinebell Post</a><a href="../play/?lang=en">Play now ↗</a></header>
+<h1>Why six blocks can deliver four letters in any order</h1>
+<p>Try following the little red heart from the bottom track to the very top. It needs to change lanes three times. The hard part is getting the other letters home while you do it.</p>
+<figure><img src="../room.webp" width="1632" height="1088" alt="Wooden game in a miniature postal room, with a block partly lifted."><figcaption>Route 33, before the first flip. This is a Blender render. <a href="../play/?lang=en&amp;n=33">Try it before reading the solution.</a></figcaption></figure>
+<h2>Start with a single switch</h2>
+<p>Each block touches two adjacent lanes. One side lets the two letters go straight. The other exchanges them. There is no steering during delivery. All the decisions happen before you send the mail.</p>
+<aside><img src="../assets/open00.webp" alt="Two straight paths">⇄<img src="../assets/open12.webp" alt="Crossing paths"></aside>
+<p>Two blocks in the first column let the upper and lower pairs trade places. The next column connects the middle lanes. Repeat those two columns and you get six switches. That leaves only 64 ways to set up the board.</p>
+<h2>Check the routes in both directions</h2>
+<p>For each setting, a small JavaScript program sends the four icons through the switches. A second check starts at each exit and walks back to an entrance. All 24 delivery orders appear, including the full reversal in <a href="../play/?lang=en&amp;n=72">the last puzzle</a>.</p>
+<p>On route 33, turn blocks <strong>3, 5 and 6</strong>. The heart climbs at 2, 3 and 4. It never touches two of the blocks you just changed. Those turns get the other three letters into place.</p>
+<h2>Make a hint useful after a wrong turn</h2>
+<p>A hint needs the board as it is now. The game tries legal changes from that position. To check the recommendations, a separate breadth-first search starts from every correct finish and counts the moves back to every reachable position.</p>
+<p>Across the 72 puzzles there are 2,090 reachable puzzle-position pairs. A replay of the hint paths checked 5,369 individual steps. Each step took the board one move closer to a correct finish. One puzzle has two equally short answers. The game accepts both.</p>
+<h2>Share a drawing with a real workshop</h2>
+<figure><img src="../exploded.webp" alt="Two sheets of wood, a plate with openings, and the six reversible switches."><figcaption>Exploded digital assembly. The workshop version has scored tracks on wood. The polished brass and coloured finishes belong to the browser edition.</figcaption></figure>
+<p>Game and drawing use the same track centres, spaced 26 millimetres apart. The blocks are 46 by 42 millimetres. Their different side lengths stop a quarter-turn from fitting. A round hole in the base lets you lift a close-fitting block.</p>
+<p>The small <a href="../Pinebell-Fit.zip" download>SVG and DXF test file</a> gives a shop one pocket and both faces. Test it on the proposed material first. These dimensions have been checked digitally. A physical fit is still to be tested.</p>
+<h2>Keep the game small</h2>
+<p>The block turns through thirteen pre-rendered angles. The browser picks the image that matches its rotation, and moves the four letters along cubic curves. No GPU-based 3D engine or remote model is needed to play. Map numbers to switches with the 1–6 keys, or tap a stamp to follow a single route.</p>
+<small id="meta"><b>Production notes · Vanilla99</b><br>Developed with OpenAI Codex for game design, implementation, procedural modelling and tests. JavaScript, Blender with Cycles, CadQuery, ezdxf and ReportLab. The optional original music and effects were generated with Sound. The game uses no analytics scripts or accounts. Stars, language and last route can be stored locally.</small>
+<nav><a href="../play/?lang=en">Deliver the mail →</a><a href="../play-en.pdf">Four puzzles on one sheet</a></nav>
+</article></html>
