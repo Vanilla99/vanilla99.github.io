@@ -7,6 +7,7 @@
  const screen=el('screen'), player=el('slot'), kind=el('kind'), draft=el('draft');
  const choices={
   motion:draft.value,
+  puppet:s('I saw The Last Green Bead. Our users have trouble with [one step]. What would a paid test combining a character with that interaction cost? Please include timing, rights and the files you need.', '看过《爪子，抬一下》。想给[哪类用户]讲清[一个操作]。如果用角色动画加真实界面，能否先做一段付费小样？想了解报价、周期、使用范围和所需素材。'),
   model:s('I have dimensions for a product. Can we start with a paid test showing one assembly step? What files, fee and lead time would that involve?','我有一份产品尺寸，想演示一个装配步骤。能否先付费试做？想了解需要的文件、报价和时间。'),
   layout:s('Could you quote two layouts for a room [ ] cm wide? I need to check whether [ ] clears [ ] when it moves. Which measurements would you need, and could you include a scaled plan?','房间净宽【 】厘米，想确认【 】移动时会不会碰到【 】。如果按尺寸试两种摆法并给一张比例图，需要量什么？想了解报价和时间。'),
   game:s('I saw Pinebell Post. I need a [paper / screen / wooden] game for [group]. Could you quote a paid test of one puzzle, including usage terms?','我看过《松铃邮局》。有一场约【 】人的活动，想做【纸上／大屏／木板】版。能先付费试一关吗？请说明报价和能使用的场合。'),
@@ -23,6 +24,7 @@
   selected=value;kind.value=value;
   draft.value=choices[value];el('copystatus').textContent='';
  }
+ if(new URLSearchParams(location.search).get('project')==='puppet'&&location.hash==='#brief')choose('puppet');
  kind.addEventListener('change',()=>choose(kind.value));
  draft.addEventListener('input',()=>{el('copystatus').textContent=''});
  el('copy').addEventListener('click',async()=>{
@@ -39,6 +41,7 @@
  window.addEventListener('hashchange',revealCredits);revealCredits();
  document.querySelector('a[href="#credits"]').addEventListener('click',()=>credits.open=true);
  el('language').addEventListener('click',function(){
+    if(location.hash==='#brief' && selected==='puppet')this.search='?project=puppet';
     if(location.hash && document.getElementById(location.hash.slice(1))) this.hash=location.hash
  });
  function teardown(){

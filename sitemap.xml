@@ -23,6 +23,26 @@
     <loc>https://vanilla99.github.io/four-trays/seven/</loc>
   </url>
   <url>
+    <loc>https://vanilla99.github.io/four-trays/pip/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/four-trays/pip/portrait.jpg</video:thumbnail_loc>
+      <video:title>爪子，抬一下</video:title>
+      <video:description>小猫左眼少一颗 B11。看两种替色对比，再亲手抬起木偶的爪子。</video:description>
+      <video:content_loc>https://vanilla99.github.io/four-trays/pip/pip-zh.mp4</video:content_loc>
+      <video:duration>22</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/four-trays/pip/en.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/four-trays/pip/portrait.jpg</video:thumbnail_loc>
+      <video:title>The Last Green Bead</video:title>
+      <video:description>The kitten is one bead short. See the phone demo and move the puppet yourself.</video:description>
+      <video:content_loc>https://vanilla99.github.io/four-trays/pip/pip-en.mp4</video:content_loc>
+      <video:duration>22</video:duration>
+    </video:video>
+  </url>
+  <url>
     <loc>https://vanilla99.github.io/pinebell/</loc>
   </url>
   <url>
