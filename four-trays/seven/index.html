@@ -146,6 +146,47 @@ header>.bar{min-height:60px}h1{margin:14px 0 9px}.zoom{margin:13px 0}#detail{wid
 .checkLink span,#copyNote{font-size:13px}.checkLink a{display:inline-flex;align-items:center;font-weight:630}
 @media(max-width:940px){.stockLesson{row-gap:32px}}
 @media(max-width:424px){.stockRow span{margin-left:0;font-size:12px}.stockRow input{width:46px}.stockRow label{font-size:14px}.checkLink{gap:14px}.checkLink img{width:90px;height:90px}}
+
+.eye{border-top:0;align-items:center}
+.eye .read{min-width:0}
+.eye .eyebrow{margin-bottom:12px}
+.eyeChoices,.eyeCaption,.eyeCrops,.eyeLine{display:flex;align-items:center}
+.eyeChoices{gap:8px;margin:17px 0}
+.eyeChoices button{height:44px;flex:1;gap:7px;padding:0 10px;border-radius:44px;border:1px solid #9ab4a7;font-variant-numeric:tabular-nums}
+.eyeChoices button:first-child{flex:1.35}
+.eyeChoices button>span{font-weight:500;font-size:13px}
+.eyeChoices i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff54}
+.eyeChoices i:before{content:"";display:block;width:7px;height:7px;margin:5.5px;border-radius:50%;background:#0b3023a6}
+.eyeChoices button[aria-pressed=true]{color:var(--paper);background:var(--dark);border-color:var(--dark)}
+#eyeVerdict{font-size:18px;line-height:1.45}
+#eyeHint{margin-top:5px}
+#eyeCount{margin-top:8px;font:600 14px/1.8 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:var(--dark)}
+#eyePrint{display:flex;justify-content:space-between;align-items:center;background:var(--dark);color:var(--paper);height:49px;border-radius:11px;width:100%;padding:0 18px;margin:15px 0 10px;font-size:15px}
+#eyePrint>span:last-child{color:var(--sun);font-size:13px}
+#eyeSaved{overflow-wrap:anywhere}#eyeSaved:not(:empty){padding:4px 0 10px}#eyeSaved a{margin-left:10px}
+.eyeMat{background:#103931;border-radius:20px;padding:18px 22px 16px;color:var(--paper)}
+.eyeCaption,.eyeCrops{gap:16px;text-align:center;justify-content:space-between}
+.eyeCaption{font-size:14px;font-weight:650;margin-bottom:12px}.eyeCaption span{flex:1}
+.eyeCaption span+span{color:var(--sun)}
+.eyeCrops canvas{width:calc(50% - 8px);height:auto;min-width:0;border-radius:6px}
+.eyeLine{margin-top:17px;font:600 16px/44px ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.eyeLine span{flex:1;text-align:center}.eyeLine span:first-child{border-radius:6px 0 0 6px}.eyeLine span:last-child{border-radius:0 6px 6px 0}
+.eyeLine span:nth-child(3){position:relative;box-shadow:0 0 0 3px var(--sun),0 0 0 5px #08211a}
+.eyeMat p{color:#dceadd;font-size:13px;margin-top:12px}
+.eyeView>.minor{margin-top:10px}
+@media(max-width:940px){
+ .eye{display:flex;flex-direction:column;gap:0;text-align:left;align-items:stretch}
+ .eye>.read:first-child{display:contents}
+ .eye>.eyeView{order:1}.eyeChoices{order:2}#eyeResult{order:3}#eyePrint{order:4}#eyeSaved{order:5}.eye>.read:first-child>.minor{order:6}
+ .eyeMat{margin-top:14px;padding:14px 15px;border-radius:14px}
+ .eyeView>.minor{display:none}.eyeLine{line-height:37px;font-size:15px}
+ .eyeChoices{margin:14px 0}
+}
+@media(max-width:385px){
+ .eyeChoices button{padding:0 4px;font-size:13px;gap:5px}.eyeChoices{gap:5px}.eye .eyebrow{gap:6px}.eyeChoices button>span{font-size:11px}
+ #eyeCount{font-size:13px}.eyeMat{padding:12px}.eyeCaption,.eyeCrops{gap:10px}.eyeCrops canvas{width:calc(50% - 5px)}
+ .eyeCaption,.eyeMat p{font-size:12px}.eyeCaption{margin-bottom:9px}
+}
 </style>
 </head>
 <body>
@@ -191,7 +232,8 @@ header>.bar{min-height:60px}h1{margin:14px 0 9px}.zoom{margin:13px 0}#detail{wid
    <h2><span class="zh">每袋装几颗？</span><span class="en">How many beads per tray?</span></h2>
    <p><span class="zh">从左上角开始，一块板一袋。下表跟着你选的位置更新。</span><span class="en">Start at the top left and use one bag per board. The table follows your swap.</span></p>
    <table><thead><tr><th scope="col"><span class="zh">色号</span><span class="en">Code</span></th><th scope="col">A<small> <span class="zh">左上</span><span class="en">NW</span></small></th><th scope="col">B<small> <span class="zh">右上</span><span class="en">NE</span></small></th><th scope="col">C<small> <span class="zh">左下</span><span class="en">SW</span></small></th><th scope="col">D<small> <span class="zh">右下</span><span class="en">SE</span></small></th><th scope="col"><span class="zh">合计</span><span class="en">Total</span></th></tr></thead><tbody id="counts"></tbody></table>
-   <p class="minor"><a class="zh" href="#check">先看两色库存 ↓</a> <span class="zh">MARD 221 为社区参考色。先在实物上并排放两颗看看，屏幕颜色和批次会有差异。</span><span class="en">MARD 221 uses community estimates. Compare physical beads side by side before making a substitution.</span></p>
+   <p class="minor"><a href="#check"><span class="zh">核对两色库存 ↓</span><span class="en">Check stock ↓</span></a>　<a href="#eye"><span class="zh">B26 和 B25，左眼换哪颗？↓</span><span class="en">Try B26 or B25 in the eye ↓</span></a></p>
+   <p class="minor"><span class="zh">MARD 221 为社区参考色。先在实物上并排放两颗看看，屏幕颜色和批次会有差异。</span><span class="en">MARD 221 uses community estimates. Compare physical beads side by side before making a substitution.</span></p>
   </div>
   <div class="read">
    <h2><span class="zh">为什么选肩膀？</span><span class="en">Why the shoulder?</span></h2>
@@ -233,6 +275,32 @@ header>.bar{min-height:60px}h1{margin:14px 0 9px}.zoom{margin:13px 0}#detail{wid
   </div>
   <p class="minor zh">安装小红书后可用按钮或扫码。需要支持技能和 Python 的助手，助手服务可能收费。网页不会自动上传清单。</p>
   <p class="minor en">A blank count stays unknown. Use the list locally or pass it to a compatible assistant yourself. Nothing is uploaded by this page.</p>
+ </div>
+</section>
+
+ <section class="how max eye" id="eye">
+ <div class="read">
+  <span class="eyebrow"><i></i><span class="zh">左眼特写</span><span class="en">Left eye</span> <span><span class="zh">A 板 · 第 21 行 20 列</span><span class="en">A · Row 21, col 20</span></span></span>
+  <h2><span class="zh">手里还剩两种绿，挑哪颗？</span><span class="en">Two greens left. Which one?</span></h2>
+  <p><span class="zh">假设肩膀已经熨好，只能补左眼。点下面的色号，看看中间一颗和谁连在一起。</span><span class="en">Imagine the shoulder is already fused. You can only change one bead in the left eye. Pick a shade and look at its neighbours.</span></p>
+  <div class="eyeChoices" role="group" aria-label="试色 / Compare beads">
+    <button data-eye="B11"><i></i>B11 <span><span class="zh">原图</span><span class="en">Original</span></span></button>
+    <button data-eye="B26"><i></i>B26</button>
+    <button data-eye="B25"><i></i>B25</button>
+  </div>
+  <div id="eyeResult" role="status" aria-live="polite" aria-atomic="true"><b id="eyeVerdict"></b><p id="eyeHint"></p><p id="eyeCount"></p></div>
+  <button id="eyePrint"><span id="eyeFile"></span><span>PDF ↓</span></button>
+  <p class="saveLine" id="eyeSaved" role="status"></p>
+  <p class="minor"><span class="zh">这版图纸从原图单独生成，肩膀保留绿色。备料表只列用量，未扣库存。</span><span class="en">This separate chart starts from the original. The shoulder stays green. Counts are totals before stock.</span></p>
+ </div>
+ <div class="read eyeView">
+   <div class="eyeMat">
+    <div class="eyeCaption"><span><span class="zh">原图</span><span class="en">Original</span> · B11</span><span id="eyeShade"></span></div>
+    <div class="eyeCrops"><canvas id="eyeFirst" width="300" height="300" role="img"></canvas><canvas id="eyeNow" width="300" height="300" role="img"></canvas></div>
+    <div class="eyeLine" id="eyeStrip"></div>
+    <p><span class="zh">第 21 行，第 18 到 22 列。框住的是要补的那颗。</span><span class="en">Row 21, columns 18–22. The frame marks the missing bead.</span></p>
+   </div>
+   <p class="minor"><span class="zh">用 MARD 221 参考色演示。熨之前先用实物摆一行，换个角度看看。</span><span class="en">MARD 221 reference colours. Lay out this row with real beads before you fuse it.</span></p>
  </div>
 </section>
 
@@ -609,7 +677,8 @@ const toCode=code=>palette.findIndex(p=>p.code===code)
 const ideal=Uint16Array.from(caseData.indices),green=toCode('B11'),brown=toCode('G17')
 const places=Array.from(ideal.keys()).filter(i=>ideal[i]===green)
 const answer=places.indexOf(caseData.index),stock=Array(n).fill(null)
-let hand=answer,changed=true,allSpots=false,grid,report,using=null,href=null
+let hand=answer,changed=true,allSpots=false,grid,report,using=null
+const saveUrls=new Map()
 const pos=p=>[p%48,p/48|0]
 const describe=[
  ['耳朵外缘','Ear edge','旁边有好几颗蓝绿色的 B21。试着在原图和换色之间切换，看耳朵的边界。','Deep teal surrounds the upper edge. Switch back and forth to see how the ear reads.'],
@@ -704,6 +773,7 @@ function translate(){
  const url='https://vanilla99.github.io/four-trays/?lang='+say('zh','en')
  for(const el of document.querySelectorAll('[data-home]'))el.href=url
  $('ask').href=url+'#trade'
+ showEye()
  redraw()
 }
 $('lang').onclick=()=>{
@@ -711,14 +781,15 @@ $('lang').onclick=()=>{
  if(location.protocol!=='file:'){const u=new URL(location.href);u.searchParams.set('lang',say('zh','en'));history.replaceState(null,'',u)}
  translate()
 }
-function saveFile(file,mime,bytes){
+function saveFile(file,mime,bytes,where='saveLine'){
  const url=URL.createObjectURL(new Blob([bytes],{type:mime}))
  const anchor=document.createElement('a'),open=document.createElement('a')
  anchor.href=url;anchor.download=file;anchor.textContent=say('再存一次','Save again')
- const el=$('saveLine');el.replaceChildren(file,anchor)
+ const el=$(where);el.replaceChildren(file,anchor)
  if(mime==='application/pdf'){open.href=url;open.textContent=say('预览','View');open.target='_blank';open.rel='noopener';el.append(open)}
  anchor.click()
- if(href)URL.revokeObjectURL(href);href=url
+ if(saveUrls.has(where))URL.revokeObjectURL(saveUrls.get(where))
+ saveUrls.set(where,url)
 }
 function title(){
  return 'Marmalade-'+(changed?$('view').textContent.replace(/[^\dABCD]+/g,'-').replace(/-$/,''):'8-B11')+'-'+say('ZH','EN')
@@ -733,15 +804,16 @@ function getPDF(){
  }).catch(e=>{using=null;throw e})
  return using
 }
-$('pdf').onclick=async()=>{
- const file=title()+'.pdf',options={grid,palette,report,cn:say(true,false),fitted:changed,lesson:true,kit:'MARD 221'}
- $('pdf').disabled=true;$('saveLine').textContent=say('正在生成 A4 图纸…','Preparing A4 guides…')
+$('pdf').onclick=()=>savePattern('pdf','saveLine',title()+'.pdf',grid,report,changed)
+async function savePattern(button,where,file,view,counts,fitted){
+ const options={grid:view,palette,report:counts,cn:say(true,false),fitted,lesson:true,kit:'MARD 221'}
+ $(button).disabled=true;$(where).textContent=say('正在生成 A4 图纸…','Preparing A4 guides…')
  try{
   const PDF=await getPDF()
   const doc=booklet(new PDF({format:'a4',unit:'mm',compress:true,precision:3,putOnlyUsedFonts:true}),caseData.font,options)
-  saveFile(file,'application/pdf',doc.output('arraybuffer'))
- }catch(e){$('saveLine').textContent=say('PDF 未生成。请检查网络或先保存备料表。','Could not load the PDF library. Check your connection or save the parts list.')}
- finally{$('pdf').disabled=false}
+  saveFile(file,'application/pdf',doc.output('arraybuffer'),where)
+ }catch(e){$(where).textContent=say('PDF 未生成。请检查网络或使用离线版。','Could not generate the PDF. Check your connection or use the offline version.')}
+ finally{$(button).disabled=false}
 }
 $('terms').textContent=caseData.terms
 
@@ -803,6 +875,65 @@ $('getOrder').onclick=()=>{
  orderHref=URL.createObjectURL(blob)
  node.href=orderHref;node.download=title()+'-order.json';node.textContent=say('再保存一次','Save again')
  $('copyNote').replaceChildren(node);node.click()
+}
+
+const eyeIndex=flat(19,20)
+function eyeVariant(ideal,destination){
+ const copy=ideal.slice()
+ copy[eyeIndex]=destination
+ return copy
+}
+
+// The eye exercise starts from the unmodified 48 by 48 chart, never from the shoulder exercise.
+const bareStock=Array(n).fill(null)
+const eyeChoices=[...document.querySelectorAll('[data-eye]')]
+let eyeCode='B26'
+function paintEye(canvas,pixels){
+ const ctx=canvas.getContext('2d')
+ for(let y=-2;y<=2;y++){
+  for(let x=-2;x<=2;x++)ctx.drawImage(sprites[pixels[eyeIndex+48*y+x]],(x+2)*60,(y+2)*60)
+ }
+ const codes=[-2,-1,0,1,2].map(x=>palette[pixels[eyeIndex+x]].code)
+ canvas.setAttribute('aria-label',say('左眼中间一行 ','Middle row of left eye ')+codes.join(' · '))
+ for(const [tone,width] of [['#0a2e22',9],['#fbff8c',4]]){
+  ctx.strokeStyle=tone;ctx.lineWidth=width;ctx.strokeRect(120,120,60,60)
+ }
+}
+function showEye(){
+ const pixels=eyeVariant(ideal,toCode(eyeCode))
+ const rows=analyse(palette,ideal,pixels,bareStock).rows
+ paintEye($('eyeFirst'),ideal);paintEye($('eyeNow'),pixels)
+ for(const button of eyeChoices){
+  button.setAttribute('aria-pressed',button.dataset.eye===eyeCode)
+  button.querySelector('i').style.backgroundColor=palette[toCode(button.dataset.eye)].hex
+ }
+ $('eyeStrip').replaceChildren()
+ for(let x=-2;x<=2;x++){
+  const colour=palette[pixels[eyeIndex+x]],cell=document.createElement('span')
+  cell.style.backgroundColor=colour.hex
+  cell.style.color=paperInk(colour.hex)
+  cell.textContent=colour.code
+  $('eyeStrip').append(cell)
+ }
+ const [title,detail]={
+ B11:[say('右边有颗一样的绿。','A matching pair on the right.'),
+      say('中间和右边都是 B11，左边是偏黄的 B26。把手边的 B26 放到中间看看。','The centre and its right neighbour are B11. Try moving the yellow-green B26 into the centre.')],
+ B26:[say('两颗 B26 连到了左边。','Two B26 beads join on the left.'),
+      say('这一笔往左挪了一颗。再点 B25，看看能不能保住左边的分界。','The pair shifts one space left. Try B25 to keep a boundary on that side.')],
+ B25:[say('分界留住了，右边多了一道色差。','An edge on the left, a seam on the right.'),
+      say('中间偏青，右边偏黄。想保住原来那一对绿，可以回到上面，改换肩膀那颗。','The centre is cooler than its neighbour. If the shoulder is still loose, swap there to keep the green pair.')]
+ }[eyeCode]
+ $('eyeShade').textContent=say('试色','Test')+' · '+eyeCode
+ $('eyeVerdict').textContent=title;$('eyeHint').textContent=detail
+ $('eyeCount').textContent=say('整图用量　','Full chart　')+['B11','B26','B25'].map(c=>c+' × '+rows[toCode(c)].qty).join('　')
+ $('eyeFile').textContent=say('取 '+eyeCode+' 四板图纸','Print '+eyeCode+' chart')
+ $('eyeSaved').replaceChildren()
+}
+for(const button of eyeChoices)button.onclick=()=>{eyeCode=button.dataset.eye;showEye()}
+$('eyePrint').onclick=()=>{
+ const pixels=eyeVariant(ideal,toCode(eyeCode))
+ return savePattern('eyePrint','eyeSaved','Marmalade-A21-20-'+eyeCode+'-'+say('ZH','EN')+'.pdf',pixels,
+    analyse(palette,ideal,pixels,bareStock),eyeCode!=='B11')
 }
 
 takeStock()
