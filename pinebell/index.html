@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pinebell Post · 松铃邮局 | Flip the tracks, deliver the mail</title>
+<meta name="description" content="A free wooden railway puzzle you can play in a browser. Flip six blocks to deliver four letters. Includes a free printable and a laser cutting sample. 松铃邮局，72 关换道送信小游戏。">
+<link rel="icon" type="image/svg+xml" href="brand.svg"><link rel="canonical" href="https://vanilla99.github.io/pinebell/">
+<meta name="theme-color" content="#fcf5e4"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Pinebell Post · 松铃邮局"><meta property="og:type" content="website"><meta property="og:url" content="https://vanilla99.github.io/pinebell/"><meta property="og:image" content="https://vanilla99.github.io/pinebell/cover.jpg"><meta property="og:description" content="Four letters. Six switches. Can you deliver them all?">
+<script>
+(()=>{const val=new URLSearchParams(location.search).get('lang')||navigator.language;document.documentElement.lang=/^zh/i.test(val)?'zh-CN':'en'})()
+</script>
+<style>*{box-sizing:border-box}
+:root{--ink:#123e32;--tea:#496154;--paper:#fcf5e4;--coral:#c54123;--sage:#d9e2ca;--rule:#193a3026;--tan:#c8a876;--max:1216px;color:var(--ink);background:var(--paper);font:17px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:18px}
+html:lang(en) .zh,html:lang(zh-CN) .en,[hidden]{display:none!important}
+body,h1,h2,h3,p,figure{margin:0}body{background:radial-gradient(ellipse at 8% 12%,#fffff8b8,transparent 34%),repeating-linear-gradient(48deg,#67320e04 0,#67320e04 1px,transparent 1.2px,transparent 3.6px)}
+img,video{display:block;width:100%;height:auto}a,button{font:inherit;text-decoration:none;color:inherit;touch-action:manipulation}button{border:0;padding:0;cursor:pointer;background:none;appearance:none}
+:is(a,button,summary,input):focus-visible{outline:3px solid #de8e38;outline-offset:5px}
+p,small{text-wrap:pretty}
+h1,h2,h3,.mark,.postring strong{font-family:Georgia,"Baskerville","Songti SC","STSong",serif;letter-spacing:-.048em;line-height:1.03;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(45px,5.45vw,86px);margin:.34em 0 .36em}
+h2{font-size:clamp(38px,4.6vw,64px);margin:.45em 0}
+h3{font-size:clamp(26px,2.3vw,34px);margin-bottom:.49em}
+:lang(zh-CN) :is(h1,h2,h3){letter-spacing:.006em;line-height:1.16}
+:lang(zh-CN) h1{font-size:clamp(44px,5.45vw,78px)}
+main p{color:var(--tea);line-height:1.68}
+header,.hero,.how,.paper,.duo,.wood,.brief,footer{width:min(var(--max),90%);margin:auto}
+header,.mark,nav,.startRow,.choice,.tray,.duo,footer,.choices,.tiny,.primary,.caps,figcaption,#answer{display:flex;align-items:center}
+header{height:87px;gap:29px;box-shadow:inset 0 -1px var(--rule)}
+.mark{gap:10px;font-size:25px;letter-spacing:-.024em;line-height:1.2;white-space:nowrap}
+.mark img{width:42px}
+:lang(zh-CN) .mark{letter-spacing:.075em}
+nav{margin-left:auto;gap:29px}
+nav,#lang{font-size:15px;font-weight:590}
+#lang{background:#143a2c0c;border:1px solid var(--rule);border-radius:999px;padding:5px 14px}
+.tiny{gap:11px;font-size:15px;font-weight:680}
+.tiny>span:last-child{font-size:20px}
+.hero{display:grid;grid-template-columns:.84fr 1.27fr;gap:4%;padding:clamp(46px,6.2vw,89px) 0 clamp(53px,6.3vw,95px);align-items:center}
+.caps{font:740 12px/1.38 system-ui,sans-serif;letter-spacing:.157em;text-transform:uppercase;gap:11px;color:#954325}
+.caps i{display:inline-block;width:36px;height:8px;transform:skew(-31deg);background:repeating-linear-gradient(to right,var(--coral) 0,var(--coral) 9px,transparent 9px,transparent 14px,var(--ink) 14px,var(--ink) 23px,transparent 23px,transparent 28px)}
+.intro p{font-size:clamp(16px,1.34vw,19px);max-width:24em}
+.intro small{display:block;font-weight:570;font-size:13px;color:var(--tea);margin-top:26px}
+.feature{position:relative;display:grid;align-items:center;isolation:isolate}
+.feature img,.feature video{border-radius:18px;width:100%;height:100%;object-fit:cover;box-shadow:0 15px 26px #06261b1f;aspect-ratio:3/2}
+.feature video{background:#174937;object-fit:contain;aspect-ratio:16/9}
+.feature button{position:absolute;inset:auto auto 20px 20px;display:flex;align-items:center;gap:9px;color:white;background:#0c231cda;padding:10px 18px;font-size:15px;border-radius:50px}
+.post{position:absolute;right:-3.8%;bottom:-8.3%;border-radius:50%;background:#ffdda0;color:#922f1b;width:20%;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 5px 10px #40200d24;transform:rotate(-12deg);font-size:clamp(10px,.9vw,14px);pointer-events:none}
+.postring{width:87%;height:87%;display:grid;align-content:center;justify-items:center;border:1.5px dashed currentColor;outline:1px solid currentColor;outline-offset:4px;border-radius:50%}
+.post span{font-weight:760;font-size:.94em;letter-spacing:.19em;line-height:1.13}
+.post strong{font-size:3.85em;line-height:1.13;font-weight:650;letter-spacing:-.08em;padding-right:.08em}
+.startRow{gap:29px;flex-wrap:wrap;margin-top:30px}
+.primary{background:var(--coral);box-shadow:0 3px 0 #892617;color:white;font-size:17px;line-height:1.32;border-radius:11px;width:max-content;padding:15px 26px;font-weight:670;gap:21px;justify-content:center;transition:translate .18s ease;display:inline-flex}
+.primary>span:last-child:not(.zh):not(.en){line-height:1;font-size:23px}
+.green{background:var(--ink);box-shadow:0 3px 0 #061e17}
+.cream{background:#fff0c6;box-shadow:0 3px 0 #b08f55;color:var(--ink)}
+.under{font-weight:630;font-size:15px;line-height:1.6;border-bottom:1px solid currentColor;white-space:nowrap}
+.strip{background:repeating-linear-gradient(119deg,#b83e26 0,#b83e26 30px,transparent 30px,transparent 42px,#185041 42px,#185041 72px,transparent 72px,transparent 84px);height:7px;width:100%;opacity:.86}
+.how,.paper,.brief{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:8%;padding:clamp(62px,8.4vw,115px) 0}
+.howtext p{min-height:3.6em}
+.playlinks{margin-top:25px}
+.playlinks a{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--rule);padding:12px 0;font-weight:610}
+.playlinks a b{background:#184934;color:var(--paper);width:32px;height:30px;font:650 15px/30px system-ui,sans-serif;border-radius:6px;display:grid;place-items:center}
+.playlinks a>span:nth-child(2):not(.zh),.playlinks a>span.zh:lang(zh-CN),.playlinks a>span.en:lang(en){margin-right:auto}
+.playlinks a>span{flex:1}
+.playlinks a:last-child{border-bottom:1px solid var(--rule)}
+.toggleView{padding:5% 0 4%;background:#f2e2c0;border:1px solid #e0c695;border-radius:23px;box-shadow:inset 0 0 0 8px #f9e9c8,inset 0 0 0 9px #dfc38d;position:relative}
+.switchLock{position:relative;width:94%;margin:auto;aspect-ratio:1.98;container-type:inline-size}
+.switchLock img{width:100%;height:auto}
+#flip{width:46%;position:absolute;left:27%;top:4%;filter:drop-shadow(0 6px 3px #50201159)}
+#flip:active{translate:0 2px}
+.switchLock .source,.switchLock .dest{width:18%;position:absolute;transform:translateY(-50%)}
+.switchLock .source{left:5%;filter:drop-shadow(0 4px 3px #71320a47)}
+.switchLock .dest{right:5%}
+.p0{top:26.5%}.p1{top:73.5%}
+.switchPaths{position:absolute;inset:0 14%}
+.switchPaths span{position:absolute;height:1.8cqw;background:#422616;left:0;right:0;top:26.5%;transform:translateY(-50%);border-top:.52cqw solid #9f5522;border-bottom:.53cqw solid #ffefbf}
+.switchPaths span+span{top:73.5%}
+.checks{position:absolute;right:1.5%;border-radius:50%;width:6.9%;aspect-ratio:1;background:#145738;color:white;font-size:4cqw;display:grid;place-items:center}
+#try{display:block;margin:8px auto 12px;color:#6e3d23;font-size:15px;font-weight:690;text-align:center}
+#try b{margin-left:5px;font-size:20px}
+.paperwrap{background:#123e32;color:#fff4d6;overflow:hidden}
+.paper{grid-template-columns:1.08fr .92fr;gap:11%;padding:72px 0 66px}
+.teach .caps,.duo .caps{color:#efcf8b}.teach i{background:repeating-linear-gradient(to right,#ff9a5f 0,#ff9a5f 9px,transparent 9px,transparent 14px,#ffdf96 14px,#ffdf96 23px,transparent 23px,transparent 28px)}
+.teach p,.duo p{color:#d7e3d5}
+.teach p{max-width:30em}
+.teach .primary{margin:28px 23px 22px 0}
+.teach .note{font-size:14px;color:#c4d6c9;margin-top:4px}
+#proof{width:74%;display:block;transform:rotate(5deg);box-shadow:7px 6px 19px #001f15bf,-9px 11px 0 #e8dfcc,-16px 18px 0 #d9d0b7;justify-self:center}
+.duo{border-top:1px dashed #ffffff52;padding:40px 0 55px;gap:6%}
+.duo .under,.duo .caps{flex-shrink:0}
+.duo h3{margin:0 0 10px}.duo p{font-size:16px}
+.wood{padding:clamp(67px,8vw,104px) 0}
+.what,.bench{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:6%}
+.what h2{margin-bottom:5px}
+.what{padding-bottom:40px}
+.what p{margin-top:24px}
+.bench{grid-template-columns:1.3fr 1fr}
+.bench figure{background:#f4ebd8;box-shadow:0 0 0 1px #eadcc4;border-radius:18px;overflow:hidden;padding-bottom:20px}
+.bench img{aspect-ratio:1.72;object-fit:contain;background:#e4dece}
+figcaption{gap:10px;padding:16px 23px 19px;justify-content:space-between;font-size:14px;color:var(--tea);font-weight:570}
+figcaption em{font:inherit;opacity:.9}
+.tray{gap:6px;background:#1a3e320d;width:max-content;border:1px solid var(--rule);padding:4px;border-radius:12px}
+.bench .tray{margin:auto}
+.tray button{font-weight:665;font-size:15px;padding:8px 16px;border-radius:8px}
+.tray button[aria-pressed=true]{color:#fff2d0;background:var(--ink)}
+.measure p{font-size:16px}
+.values{display:flex;gap:14px;margin:19px 0}
+.values label{font-size:15px;flex:1;color:var(--tea);font-weight:550}
+.values label>span:last-child{font-size:13px;font-weight:400}
+input{display:block;border:1px solid #bfb59a;outline-offset:3px;padding:11px 14px;font-weight:630;color:var(--ink);background:#fffdf5;border-radius:10px;width:100%;margin-top:5px;font-size:18px;font-variant-numeric:tabular-nums}
+#answer{min-height:71px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);gap:17px;margin-bottom:23px}
+#gap{font-size:22px;white-space:nowrap;font-weight:650;color:#a33b22}
+#answer p{font-size:14px;line-height:1.45}
+.measure .primary{margin-right:23px}
+.fine{display:block;font-size:14px;color:#6c644f;max-width:48em;margin-top:25px}
+.brief{grid-template-columns:.86fr 1.14fr;align-items:center;gap:8%;padding:83px 0}
+.letter{padding:31px 37px 30px;background:#fffdf3;box-shadow:0 5px 19px #78562a17;border-radius:14px;border:1px solid #e6d5b6}
+.letter .tray{margin:0}
+.letter small{display:block;font-size:14px;line-height:1.6;color:var(--tea)}
+.choices{gap:20px;flex-wrap:wrap;margin:20px 0}
+#draft{white-space:pre-line;margin:18px 0 20px;color:var(--ink);font-size:16px;line-height:1.84;min-height:9.2em;word-break:break-word}
+#message{font-size:14px;color:#a6361b;margin:5px 0}
+footer{border-top:1px solid var(--rule);font-size:14px;align-items:flex-start;justify-content:space-between;gap:20px;padding:27px 0 45px}
+footer a{font-weight:600;white-space:nowrap}
+details{max-width:48em}summary{font-weight:650;cursor:pointer}details p{margin-top:8px}
+@media(hover:hover){.primary:hover{translate:0 -2px;filter:brightness(1.063)}.under:hover,.playlinks a:hover,nav a:hover,.tiny:hover{color:var(--coral)}.paperwrap .under:hover{color:#ffbd89}#flip:hover{filter:drop-shadow(0 8px 4px #50201150) brightness(1.06)}}
+@media(max-width:1100px){.intro p{font-size:16px}.hero{grid-template-columns:.9fr 1.1fr}.post{width:23%}.postring{font-size:9px}.how{gap:6%}.brief{gap:4%}.tray button{font-size:14px;padding:8px 10px}.bench{gap:4%}.primary{padding:14px 17px;font-size:16px;gap:15px}.under{font-size:14px}.letter{padding:24px}.measure .primary{margin-right:10px}#proof{width:85%}.measure p{font-size:15px}}
+@media(max-width:855px){.hero,.how,.paper,.what,.brief,.bench{grid-template-columns:1fr;gap:32px}.hero,.how,.paper,.brief,.wood{padding:48px 0}.intro{position:relative}.intro p,.teach p{max-width:none}.hero h1{font-size:clamp(50px,10.8vw,73px);line-height:1.07}.intro h1 br:nth-of-type(1){display:none}.intro h1 br:nth-of-type(2){display:block}.intro h1 .en br:first-child{display:block}.intro h1 .zh br{display:block}.intro small{margin-top:20px}.post{width:20%;max-width:125px}.how{display:flex;flex-direction:column-reverse;align-items:stretch}.howtext p{min-height:0}.playlinks{margin-top:15px}.duo{display:block;padding:30px 0 48px}.duo .caps{margin-bottom:15px}.duo p{margin-bottom:16px}.paper{gap:45px}.paper #proof{max-width:355px;width:67%;margin-bottom:7px}.what{gap:13px;padding-bottom:28px}.what p{margin:0}.brief{gap:22px}.brief h2{margin:.48em 0}.mark{font-size:21px}.mark img{width:37px}header{height:73px;gap:19px}nav{gap:18px;font-size:14px}.how br,.what br,.paper br,.brief br{display:none}.how br:lang(en),.what br:lang(en),.paper br:lang(en),.brief br:lang(en){display:block}.letter{padding:26px}#draft{min-height:0}.caps{font-size:11px}}
+@media(max-width:685px){nav{display:none}#lang{margin-left:auto}.hero{padding-top:34px;gap:21px}.hero .feature{grid-row:1}.intro h1,.intro:lang(zh-CN) h1{margin:.38em 0 .26em;font-size:clamp(40px,10.4vw,63px)}.intro h1 .en br:first-child{display:none}.intro h1 .en br:nth-of-type(2){display:block}.hero .intro{padding-top:11px}.hero .intro small{font-size:12px}.post{right:3%;bottom:-12%;width:24%;max-width:99px}.postring{font-size:clamp(6px,1.68vw,8.3px)}.feature button{font-size:13px;inset:auto auto 12px 12px;padding:8px 12px}.caps{letter-spacing:.13em}.startRow{margin-top:22px;gap:21px}.primary{font-size:16px}.mark{font-size:20px;gap:6px}.mark img{width:36px}.postring{outline-offset:2px}#lang{padding:5px 10px}header{gap:14px;height:66px}.tiny{font-size:14px;gap:5px}footer{display:grid;gap:16px;padding:24px 0 30px}.tray{max-width:100%;width:100%;gap:3px;justify-content:space-between}.tray button{line-height:1.35;padding:8px 6px;flex-grow:1;white-space:normal}.bench .tray{width:92%}.letter{padding:18px}.letter #draft{font-size:15px;line-height:1.7}figcaption{font-size:12px;padding:14px 15px;gap:6px}#try{font-size:14px;margin:6px auto}.brief p,.what p,.how p,.paper p{font-size:16px}#answer p{font-size:13px}.values label{font-size:14px}#gap{font-size:19px}}
+@media(max-width:390px){.mark{font-size:18px}#lang{font-size:13px}header{gap:12px}.intro h1,.intro:lang(zh-CN) h1{font-size:38px}.primary{padding:13px 14px;gap:12px}.tray button{font-size:13px;padding:7px 4px}.startRow{gap:15px}.choices{gap:13px}.measure .under{display:inline-block;margin-top:16px}.caps{font-size:10px}.letter{padding:16px}footer{gap:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+@media(max-width:855px){.howtext br:lang(zh-CN),.what br:lang(zh-CN),.brief br:lang(zh-CN),.teach br:lang(zh-CN){display:block}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Pinebell Post","alternateName":"松铃邮局","url":"https://vanilla99.github.io/pinebell/play/","image":"https://vanilla99.github.io/pinebell/cover.jpg","description":"Four-letter mail routing puzzles with straight, crossed and linked tracks.","genre":"Puzzle","inLanguage":["en","zh-CN"],"operatingSystem":"Web browser","isAccessibleForFree":true,"author":{"@type":"Person","name":"Vanilla99","url":"https://github.com/Vanilla99"}}</script>
+</head>
+<body>
+<header>
+<a class="mark" href="#start"><img src="brand.svg" width="49" height="49" alt=""><b><span class="zh">松铃邮局</span><span class="en">Pinebell Post</span></b></a>
+<nav aria-label="Navigation"><a href="#paper"><span class="zh">纸上玩</span><span class="en">On paper</span></a><a href="#wood"><span class="zh">木板打样</span><span class="en">Wooden set</span></a><a href="#brief"><span class="zh">合作</span><span class="en">Enquiries</span></a></nav>
+<button id="lang"><span class="zh">EN</span><span class="en">中文</span></button>
+<a class="tiny" data-game href="play/"><span class="zh">开始玩</span><span class="en">Play</span> <span aria-hidden="true">↗</span></a>
+</header>
+<main id="start">
+<section class="hero">
+ <div class="intro">
+ <div class="caps"><i></i><span class="zh">松铃邮局　·　开门营业</span><span class="en">The Pinebell mail room</span></div>
+ <h1><span class="zh">翻一块，<br>信会去哪儿？</span><span class="en">One flip. <br>Where will<br>the mail go?</span></h1>
+ <p><span class="zh">太阳找太阳，月亮找月亮。翻动木块，让四封信沿着轨道找到相同图案的邮戳。</span><span class="en">Four letters, six wooden switches. Flip the tracks so the sun finds the sun, the moon finds the moon, and every letter gets home.</span></p>
+ <div class="startRow"><a class="primary" data-game href="play/"><span class="zh">开始送信</span><span class="en">Play free</span> <span>→</span></a><a class="under" href="#how"><span class="zh">怎么玩</span><span class="en">How to play</span> ↓</a></div>
+ <small><span class="zh">72 关　·　中英双语　·　无需登录</span><span class="en">72 puzzles　 /　 English & 中文　 /　 No signup</span></small>
+ </div>
+ <figure class="feature">
+ <img id="still" src="room.webp" loading="eager" fetchpriority="high" alt="Route 33, the third switch above the board / 第 33 关，三号块悬起，等待换道" width="1632" height="1088">
+ <div class="post" aria-hidden="true"><div class="postring"><span>PINEBELL</span><strong>72</strong><span>ROUTES</span></div></div>
+ </figure>
+</section>
+<div class="strip"></div>
+<section id="how" class="how">
+ <div class="toggleView">
+ <div class="switchLock">
+  <div class="switchPaths"><span></span><span></span></div>
+  <img class="source p0" src="assets/send0.webp" width="80" height="80" alt="Sun / 太阳">
+  <img class="source p1" src="assets/send1.webp" width="80" height="80" alt="Pine / 松树">
+  <img class="dest p0" src="assets/get1.webp" width="80" height="80" alt="Pine / 松树">
+  <img class="dest p1" src="assets/get0.webp" width="80" height="80" alt="Sun / 太阳">
+  <button id="flip" aria-pressed="false"><img src="assets/open00.webp" width="400" height="400" alt="Flip the block / 翻转木块"></button>
+  <span class="checks p0" hidden>✓</span><span class="checks p1" hidden>✓</span>
+ </div>
+ <button id="try" type="button"><span class="zh">点绿块，看看会发生什么</span><span class="en">Tap the green block to try it</span> <b>⤴</b></button>
+ </div>
+ <div class="howtext">
+ <div class="caps"><i></i><span class="zh">第 01 关　·　试玩一手</span><span class="en">01　 /　 A tiny rehearsal</span></div>
+ <h2><span class="zh">这一回，<br>太阳想走下面。</span><span class="en">This time, the sun<br>needs the lower track.</span></h2>
+ <p id="reply" role="status"><span class="zh">原来两条路都直走。你只要翻一次，就能让太阳和松树交换位置。</span><span class="en">The two tracks run straight ahead. Just one turn will swap the sun and the pine.</span></p>
+ <div class="playlinks">
+ <a data-game data-n="1" href="play/?n=1"><b>01</b><span><span class="zh">试着投递</span><span class="en">Make the delivery</span></span>→</a>
+ <a data-game data-n="33" href="play/?n=33"><b>33</b><span><span class="zh">挑战三步</span><span class="en">Solve it in three</span></span>→</a>
+ <a data-game data-n="65" href="play/?n=65"><b>65</b><span><span class="zh">两块一起翻</span><span class="en">Try linked switches</span></span>→</a>
+ </div>
+ </div>
+</section>
+<section id="paper" class="paperwrap">
+ <div class="paper">
+ <div class="teach">
+ <div class="caps"><i></i><span class="zh">给同桌，给全班</span><span class="en">For the classroom</span></div>
+ <h2><span class="zh">一张纸，<br>四次送信。</span><span class="en">Four routes<br>on one sheet.</span></h2>
+ <p><span class="zh">同桌各拿一支笔，圈出想翻的编号，再一起亮答案。把纸倒过来，就能看见每题的一种最短走法。</span><span class="en">Each player circles the blocks they would flip. Compare answers, then turn the sheet upside down to see one shortest solution per route.</span></p>
+ <a id="worksheet" class="primary cream" href="play-en.pdf" target="_blank" rel="noopener"><span class="zh">打开免费题纸</span><span class="en">Free worksheet</span> <span>↓</span></a>
+ <a id="otherSheet" class="under" href="play-zh.pdf" target="_blank" rel="noopener"><span class="zh">English PDF</span><span class="en">中文 PDF</span></a>
+ <p class="note"><span class="zh">可用于个人或本班活动。请分享原页链接。</span><span class="en">For personal and classroom use. Please share the original link.</span></p>
+ </div>
+ <a id="proof" href="play-en.pdf" target="_blank" rel="noopener"><img id="handout" width="736" height="1041" src="handout-en.webp" alt="A4 printable preview / A4 题纸预览" loading="lazy"></a>
+ </div>
+ <div class="duo">
+ <div class="caps"><span class="zh">投屏版</span><span class="en">Group edition</span></div>
+ <div><h3><span class="zh">两队，一块大屏。</span><span class="en">Two teams, one screen.</span></h3><p><span class="zh">主持人打开一个离线文件即可。六轮计时、同时亮答案，按编号演示后手动记分。学生不用手机。</span><span class="en">Run six rounds from one offline file. Lock the board during discussion, replay a solution and score by hand. No student devices needed.</span></p></div>
+ <a data-interest="class" href="#brief" class="under"><span class="zh">咨询投屏版</span><span class="en">Ask about group play</span> ↘</a>
+ </div>
+</section>
+<section id="wood" class="wood">
+ <div class="what">
+ <div><div class="caps"><i></i><span class="zh">木工台　/　打样</span><span class="en">At the workbench</span></div><h2><span class="zh">同一条路，<br>也能刻进木头。</span><span class="en">The same route,<br>cut in wood.</span></h2></div>
+ <p><span class="zh">在激光切割机上试一小块。下载包里有一个框、直行面、换道面的 SVG 与 DXF，以及中英文说明。标称每侧留 0.30 毫米，实际松紧由材料和切缝决定。</span><span class="en">Try one frame and a pair of faces in your own material. The free ZIP includes SVG, DXF and two illustrated guides. Nominal clearance is 0.30 mm per side. Your machine and stock affect the fit.</span></p>
+ </div>
+ <div class="bench">
+ <figure>
+ <img src="fit.webp" width="1560" height="740" alt="Frame and both track pieces / 试切框和两片轨道" loading="lazy" id="woodview">
+ <figcaption><span id="caption"><span class="zh">试切图　/　168 × 64 毫米</span><span class="en">Test layout　 /　 168 × 64 mm</span></span><em><span class="zh">三维示意</span><span class="en">3D rendering</span></em></figcaption>
+ <div class="tray"><button aria-pressed="true" data-view="fit"><span class="zh">试片</span><span class="en">Sample</span></button><button aria-pressed="false" data-view="exploded"><span class="zh">分层</span><span class="en">Layers</span></button><button aria-pressed="false" data-view="natural"><span class="zh">装好后</span><span class="en">Assembly</span></button></div>
+ </figure>
+ <div class="measure">
+  <h3><span class="zh">单侧间隙计算</span><span class="en">Check the clearance</span></h3>
+  <p><span class="zh">同向测量两条边，填入实际尺寸。</span><span class="en">Measure both parts in the same direction. Enter the actual sizes.</span></p>
+  <div class="values"><label><span class="zh">槽宽</span><span class="en">Opening</span> <span>mm</span><input id="slot" type="number" inputmode="decimal" min="0.01" max="1000" step="0.01" value="46.60"></label><label><span class="zh">块宽</span><span class="en">Block</span> <span>mm</span><input id="piece" type="number" inputmode="decimal" min="0.01" max="1000" step="0.01" value="46.00"></label></div>
+  <div id="answer" role="status"><output id="gap" for="slot piece">0.30 mm</output><p id="mmNote"><span class="zh">按设计值，每侧各留 0.30 毫米。</span><span class="en">Nominal clearance per side.</span></p></div>
+  <a class="primary green" href="Pinebell-Fit.zip" download><span class="zh">下载试切包</span><span class="en">Get the sample</span> <span>↓</span></a>
+  <a href="#brief" class="under" data-interest="wood"><span class="zh">咨询整套图纸</span><span class="en">Full set</span> ↘</a>
+ </div>
+ </div>
+ <small class="fine"><span class="zh">图中是三维渲染。图纸只有平面切割和刻线，未实物试切，也未做成品安全或适龄评估。</span><span class="en">Rendered concept. Cut files contain flat parts and score lines only. No physical cut, age grade or finished-product safety assessment.</span></small>
+</section>
+<div class="strip"></div>
+<section class="brief" id="brief">
+ <div><div class="caps"><i></i><span class="zh">给 Vanilla99 捎个口信</span><span class="en">Write to Vanilla99</span></div>
+ <h2><span class="zh">想把它带到<br>哪场活动？</span><span class="en">Where would<br>you play?</span></h2>
+ <p><span class="zh">选一个用途，复制询价文字。场地、人数和预算大致范围就够了。报价、时间与使用范围另行确认。</span><span class="en">Pick a use, copy the outline and edit it before sending. A rough audience size, budget and date are enough to start. We’ll agree on scope before any work.</span></p>
+ </div>
+ <div class="letter">
+ <div class="tray purpose">
+ <button data-purpose="class" aria-pressed="true"><span class="zh">班会投屏</span><span class="en">Classroom</span></button><button data-purpose="wood" aria-pressed="false"><span class="zh">木工图纸</span><span class="en">Wooden set</span></button><button data-purpose="event" aria-pressed="false"><span class="zh">活动定制</span><span class="en">Custom event</span></button>
+ </div>
+ <p id="draft"></p>
+ <div class="choices"><button id="copy" class="primary"><span class="zh">复制询价文字</span><span class="en">Copy outline</span></button><a id="enquire" href="https://github.com/Vanilla99/vanilla99.github.io/issues/new" target="_blank" rel="noopener" class="under"><span class="zh">去 B 站作品页</span><span class="en">Open GitHub</span> ↗</a></div>
+ <div id="message" role="status"></div>
+ <small><span class="zh">请从作品页核对作者后自行私信。不要在评论里留联络方式、学生信息或内部图纸。</span><span class="en">GitHub issues are public. Leave out personal details, student data and private drawings. Nothing is sent automatically.</span></small>
+ </div>
+</section>
+</main>
+<footer>
+ <details id="making"><summary><span class="zh">制作与数据说明</span><span class="en">How it was made & privacy</span></summary>
+ <p><span class="zh">Vanilla99 原创玩法与场景。Codex 辅助设计和编程，在 Blender 中用脚本搭建木板、轨道、信件和道具。使用 Sound 创作可选配乐与音效。运行时只需浏览器，无在线模型调用。</span><span class="en">An original routing puzzle by Vanilla99. Codex helped develop the rules, code and procedural Blender models. Sound generated optional music and effects. No live AI or API is required to play.</span></p>
+ <p><span class="zh">本网站不装统计脚本，不设注册和支付表单。单人版在浏览器允许时保存关卡、星数和语言偏好。纸质样题和试切件可以下载，完整投屏版与全套图纸需另行联系。</span><span class="en">The game saves your route, stars and language in this browser when available. No tracking scripts, accounts or payments on this page. The worksheet and test coupon are free. The host file and full cut set are available by enquiry.</span></p>
+ </details>
+ <a id="portfolio" href="../">© Vanilla99　 /　 <span class="zh">其他作品</span><span class="en">More projects</span> ↗</a>
+</footer>
+<script>(()=>{
+'use strict';
+const $=x=>document.getElementById(x),many=s=>[...document.querySelectorAll(s)];
+const zh=document.documentElement.lang==='zh-CN',T=(c,e)=>zh?c:e,lang=T('zh','en'),other=T('en','zh');
+document.title=T('松铃邮局 · 72 道换道送信谜题','Pinebell Post · Flip the tracks, deliver the mail');
+$('lang').onclick=()=>{let dest=new URL(location.href);dest.searchParams.set('lang',other);location.assign(dest.href)};
+many('[data-game]').forEach(a=>{a.href='play/?lang='+lang+(a.dataset.n?'&n='+a.dataset.n:'')});
+$('portfolio').href=zh?'../zh/':'../';
+$('proof').href=$('worksheet').href='play-'+lang+'.pdf';$('otherSheet').href='play-'+other+'.pdf';$('handout').src='handout-'+lang+'.webp';
+const frames=Array.from({length:13},(_,i)=>{let t=new Image();t.src='assets/open'+String(i).padStart(2,'0')+'.webp';return t});
+let swap=false,turning=false;
+function turn(){
+ if(turning)return;
+ turning=true;
+ const started=performance.now(),quick=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ many('.checks').forEach(e=>e.hidden=true);
+ function point(t){
+  const dt=quick?1:Math.min(1,(t-started)/310);
+  const n=Math.round(6-6*Math.cos(dt*Math.PI));
+  $('flip').firstElementChild.src=frames[swap?12-n:n].src;
+  if(dt<1){requestAnimationFrame(point);return}
+  turning=false;swap=!swap;
+  $('flip').setAttribute('aria-pressed',String(swap));
+  many('.checks').forEach(e=>e.hidden=!swap);
+  $('try').textContent=swap?T('再翻一次，回到直行 ↶','Flip it back ↶'):T('点绿块，试试换道 ⤴','Tap the green block to try it ⤴');
+  $('reply').textContent=swap?T('送对了！松树去上面，太阳去下面。按这个方法再试四封信。','Both delivered. The pine reaches the top, and the sun travels down. Try it with four letters now.'):T('原来两条路都直走。你只要翻一次，就能让太阳和松树交换位置。','The two tracks run straight ahead. Just one turn will swap the sun and the pine.');
+ }
+ point(started)
+}
+$('try').onclick=$('flip').onclick=turn;
+const cap={
+ fit:T('试切图　/　168 × 64 毫米','Test layout　 /　 168 × 64 mm'),
+ exploded:T('底板、面板和六块翻块','Base, plate and six blocks'),
+ natural:T('未放收信条的木板','Assembled without a paper strip')
+};
+const visuals={
+ fit:T('试切框和两片轨道','Frame and both track pieces'),
+ exploded:T('两层木板和六个双面木块的分解图','Exploded wooden model with six reversible blocks'),
+ natural:T('组装木板与表面刻线','Assembled wooden board with scored lines')
+};
+many('[data-view]').forEach(b=>b.onclick=()=>{
+ let v=b.dataset.view;
+ many('[data-view]').forEach(a=>a.setAttribute('aria-pressed',String(a===b)));
+ $('woodview').src=v+'.webp';$('woodview').alt=visuals[v];$('caption').textContent=cap[v];
+});
+function gap(){
+ const [x,y]=['slot','piece'].map(id=>$(id).valueAsNumber);
+ let d=(x-y)/2;
+ if(![x,y].every(v=>Number.isFinite(v)&&v>=.01&&v<=1000)){
+  $('gap').textContent='—';$('mmNote').textContent=T('请填两个有效的毫米数。','Enter two positive dimensions in mm.');return;
+ }
+ d=Math.round(d*1000)/1000;
+ const f=Math.abs(d).toFixed(3).replace(/(\.\d\d)0$/,'$1');
+ $('gap').textContent=(d<0?'−':'')+f+' mm';
+ $('mmNote').textContent=d<0?T('木块比开口宽。先检查尺寸。','The piece is wider than the opening.'):d===0?T('等宽，没有留出活动间隙。','No side clearance.'):d===.30?T('每侧与图纸留量一致。','Matches the nominal gap per side.'):d>.30?T('这是每侧的间隙，比图纸预留得宽。','Per side, wider than the nominal gap.'):T('这是每侧的间隙，比图纸预留得窄。','Per side, narrower than nominal.');
+}
+$('slot').oninput=$('piece').oninput=gap;gap();
+let purpose='class';
+const msgs={
+ class:T('想了解《松铃邮局》双队投屏版。\n活动人数约 ___ 人，使用电脑和屏幕是 ___。\n希望在 ___ 前使用，预算范围 ___。\n能否先试一轮？请说明交付内容和授权范围。','I’d like to try Pinebell Post for a group of ___ people on ___ (device and screen).\nTarget date ___  /  Budget range ___\nCould we test one round? Please describe the files and usage terms.'),
+ wood:T('想了解《松铃邮局》的完整木板图纸。\n材料与实测厚度 ___，加工幅面 ___。\n试片的槽宽 ___ 毫米，块宽 ___ 毫米。\n计划用途及数量 ___，请说明试样和生产授权条件。','I’m interested in the full wooden set.\nStock and measured thickness ___  /  Bed size ___\nSample opening ___ mm  /  Block width ___ mm\nIntended use and quantity ___\nCould you quote a prototype and explain production rights?'),
+ event:T('想为一次活动定制《松铃邮局》。\n活动主题 ___，希望替换的图案 ___。\n现场人数和设备 ___，期望日期 ___。\n预算范围 ___，能否先做一关有偿样例？','I’d like to explore a custom edition for ___ (event).\nSymbols to replace ___  /  Group and devices ___\nTarget date ___  /  Budget range ___\nCould we start with a single paid trial route?')
+};
+function interest(k){
+ purpose=k;$('message').textContent='';$('draft').textContent=msgs[k];
+ many('[data-purpose]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.purpose===k)));
+ const topic={class:'Team edition',wood:'Wooden prototype',event:'Custom game'}[k];
+ $('enquire').href=zh?'https://www.bilibili.com/video/BV1gx2VzdE1R/':'https://github.com/Vanilla99/vanilla99.github.io/issues/new?title='+encodeURIComponent('Pinebell Post / '+topic)+'&body='+encodeURIComponent(msgs[k]);
+}
+many('[data-interest],[data-purpose]').forEach(b=>b.onclick=()=>interest(b.dataset.interest||b.dataset.purpose));
+interest('class');
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(msgs[purpose]);$('message').textContent=T('已复制。自行补全后再发。','Copied. Edit the outline before you send.')}
+ catch(_){let range=document.createRange();range.selectNodeContents($('draft'));let sel=getSelection();sel.removeAllRanges();sel.addRange(range);$('message').textContent=T('已选择，请手动复制。','Selected. Copy the text manually.')}
+};
+if($('watch'))$('watch').onclick=()=>{
+ const v=$('trailer');$('still').hidden=true;$('watch').hidden=true;v.hidden=false;v.src='route33.mp4';v.play().catch(()=>{});
+};
+if(location.hash==='#making')$('making').open=true;
+})();
+</script>
+</body></html>
