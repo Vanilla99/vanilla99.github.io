@@ -2,12 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://vanilla99.github.io/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://vanilla99.github.io/zh/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://vanilla99.github.io/one-page/</loc>
+    <lastmod>2026-12-28</lastmod>
     <video:video>
       <video:thumbnail_loc>https://vanilla99.github.io/one-page/cover.jpg</video:thumbnail_loc>
       <video:title>同一页 · 30 秒年会颁奖词试读和分镜</video:title>
@@ -18,12 +21,15 @@
   </url>
   <url>
     <loc>https://vanilla99.github.io/four-trays/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://vanilla99.github.io/four-trays/seven/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://vanilla99.github.io/four-trays/pip/</loc>
+    <lastmod>2026-12-28</lastmod>
     <video:video>
       <video:thumbnail_loc>https://vanilla99.github.io/four-trays/pip/portrait.jpg</video:thumbnail_loc>
       <video:title>爪子，抬一下</video:title>
@@ -34,6 +40,7 @@
   </url>
   <url>
     <loc>https://vanilla99.github.io/four-trays/pip/en.html</loc>
+    <lastmod>2026-12-28</lastmod>
     <video:video>
       <video:thumbnail_loc>https://vanilla99.github.io/four-trays/pip/portrait.jpg</video:thumbnail_loc>
       <video:title>The Last Green Bead</video:title>
@@ -44,21 +51,27 @@
   </url>
   <url>
     <loc>https://vanilla99.github.io/pinebell/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://vanilla99.github.io/pinebell/play/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://vanilla99.github.io/pinebell/making/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://vanilla99.github.io/moon/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://vanilla99.github.io/green-door/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://vanilla99.github.io/little-receipt/film/</loc>
+    <lastmod>2026-12-28</lastmod>
     <video:video>
       <video:thumbnail_loc>https://vanilla99.github.io/little-receipt/film/poster.jpg</video:thumbnail_loc>
       <video:title>一箱橘子</video:title>
@@ -69,9 +82,11 @@
   </url>
   <url>
     <loc>https://vanilla99.github.io/little-receipt/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://vanilla99.github.io/lantern-cast/</loc>
+    <lastmod>2026-12-27</lastmod>
     <video:video>
       <video:thumbnail_loc>https://vanilla99.github.io/lantern-cast/exhibit.webp</video:thumbnail_loc>
       <video:title>After hours</video:title>
@@ -82,11 +97,14 @@
   </url>
   <url>
     <loc>https://vanilla99.github.io/side-by-side/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://vanilla99.github.io/313weeks/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://vanilla99.github.io/menu-proof/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>
