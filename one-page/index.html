@@ -172,7 +172,7 @@ dialog .detail{font-size:14px;margin:13px 0;line-height:1.6}
 <div class="viewer">
 <div class="scanner">
 <section class="player" aria-label="样片播放">
-<button class="stage" id="videoToggle" aria-label="播放或暂停"><video id="film" preload="metadata" muted playsinline poster="cover.jpg" src="same.mp4" aria-label="年会纯画面样片。预约不成功、四人协作、成功出票和金属书页奖杯。"></video><span class="badge" id="badge">从头走台</span></button>
+<button class="stage" id="videoToggle" aria-label="播放或暂停"><video id="film" preload="metadata" muted playsinline poster="cover.jpg" aria-label="年会纯画面样片。预约不成功、四人协作、成功出票和金属书页奖杯。"><source media="(max-width: 700px)" src="pocket.mp4" type="video/mp4"><source src="same.mp4" type="video/mp4"></video><span class="badge" id="badge">从头走台</span></button>
 <div class="transport">
 <div class="timeline" id="bar"><span></span><s id="elapsed"></s><input id="line" type="range" min="0" max="899" value="0" step="1" aria-label="逐帧定位"></div>
 <div class="running"><button id="start">播放</button><span class="clock"><span id="time">00:00:00</span><b> / 00:30:00</b></span><button id="all" title="从头播放全部九镜">从头走台</button><button id="one" aria-pressed="false" title="单镜模式会在本镜结尾暂停">单镜停</button><button id="fs" class="screen" aria-label="全屏画面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4H4v5M4 15v5h5M15 4h5v5M20 15v5h-5"/></svg></button></div>
@@ -216,7 +216,7 @@ dialog .detail{font-size:14px;margin:13px 0;line-height:1.6}
 <footer>
 <div class="ref"><p>独立样片，含 AI 辅助。预约故事虚构，与片中人物的实际经历无关。<br>实拍素材来自 Artem Podrez。电脑界面与四页奖杯为原创三维镜头。</p>
 <p><a rel=noreferrer href="https://www.pexels.com/license/">Pexels 许可 ↗</a> <a rel="noreferrer" href="https://www.pexels.com/video/a-person-writing-on-a-notebook-8519332/">镜 1 ↗</a> <a rel="noreferrer" href="https://www.pexels.com/video/people-working-together-at-an-office-8519324/">镜 2 ↗</a> <a rel="noreferrer" href="https://www.pexels.com/video/colleagues-working-together-8519328/">镜 4 ↗</a> <a rel="noreferrer" href="https://www.pexels.com/video/group-of-people-working-together-8519357/">镜 5 ↗</a> <a rel="noreferrer" href="https://www.pexels.com/video/man-and-woman-having-a-conversation-8519381/">镜 7 ↗</a> <a rel="noreferrer" href="https://www.pexels.com/video/business-people-having-a-meeting-8519360/">镜 8 ↗</a></p></div>
-<div><p>走台版 960 × 540　/　30 fps</p><p>无声样片，颁奖词由主持人现场朗读。</p></div><a href="#top">回到页首 ↑</a>
+<div><p>30 fps　/　<a href="pocket.mp4">流畅 288p</a>　·　<a href="same.mp4">清晰 540p</a></p><p>无声样片，颁奖词由主持人现场朗读。</p></div><a href="#top">回到页首 ↑</a>
 </footer>
 </main>
 <dialog id="practice" aria-labelledby="readTitle">
