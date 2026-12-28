@@ -1,0 +1,2 @@
+Sitemap: https://vanilla99.github.io/sitemap.xml
+Sitemap: https://vanilla99.github.io/cut/sitemap.xml

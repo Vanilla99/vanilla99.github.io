@@ -1,22 +1,66 @@
-<?xml version="1.0" encoding="utf-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://vanilla99.github.io/</loc></url>
-<url><loc>https://vanilla99.github.io/zh/</loc></url>
-<url><loc>https://vanilla99.github.io/one-page/</loc></url>
-<url><loc>https://vanilla99.github.io/pinebell/</loc></url>
-<url><loc>https://vanilla99.github.io/pinebell/play/</loc></url>
-<url><loc>https://vanilla99.github.io/pinebell/making/</loc></url>
-<url><loc>https://vanilla99.github.io/moon/</loc></url>
-<url><loc>https://vanilla99.github.io/green-door/</loc></url>
-<url><loc>https://vanilla99.github.io/little-receipt/film/</loc></url>
-<url><loc>https://vanilla99.github.io/little-receipt/</loc></url>
-<url><loc>https://vanilla99.github.io/lantern-cast/</loc></url>
-<url><loc>https://vanilla99.github.io/side-by-side/</loc></url>
-<url><loc>https://vanilla99.github.io/cut/show/</loc></url>
-<url><loc>https://vanilla99.github.io/cut/wide/</loc></url>
-<url><loc>https://vanilla99.github.io/cut/awards/</loc></url>
-<url><loc>https://vanilla99.github.io/cut/homes/</loc></url>
-<url><loc>https://vanilla99.github.io/cut/reels/</loc></url>
-<url><loc>https://vanilla99.github.io/cut/frame/cinema/</loc></url>
-<url><loc>https://vanilla99.github.io/cut/drawer/</loc></url>
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://vanilla99.github.io/</loc>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/zh/</loc>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/one-page/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/one-page/cover.jpg</video:thumbnail_loc>
+      <video:title>同一页 · 30 秒年会颁奖词试读和分镜</video:title>
+      <video:description>四个同事改好预约中的一步。九个镜头从第一次点击走到奖杯亮相，主持人可跟画面读稿并计时。</video:description>
+      <video:content_loc>https://vanilla99.github.io/one-page/same.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/pinebell/</loc>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/pinebell/play/</loc>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/pinebell/making/</loc>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/moon/</loc>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/green-door/</loc>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/little-receipt/film/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/little-receipt/film/poster.jpg</video:thumbnail_loc>
+      <video:title>一箱橘子</video:title>
+      <video:description>妈妈打来电话，问橘子甜不甜。20 秒原创三维动画，片后可以给家人留一张插画小票。</video:description>
+      <video:content_loc>https://vanilla99.github.io/little-receipt/film/citrus.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/little-receipt/</loc>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/lantern-cast/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/lantern-cast/exhibit.webp</video:thumbnail_loc>
+      <video:title>After hours</video:title>
+      <video:description>An original four-second animation. A museum fossil turns towards the camera, opens its jaw, growls and settles back into place.</video:description>
+      <video:content_loc>https://vanilla99.github.io/lantern-cast/after-hours.mp4</video:content_loc>
+      <video:duration>4</video:duration>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/side-by-side/</loc>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/313weeks/</loc>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/menu-proof/</loc>
+  </url>
 </urlset>
