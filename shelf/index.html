@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="zh-CN" data-mmm-stats="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>书架一放平，椅子搁哪儿？ · 住进图纸</title>
+<meta name="description" content="收起是书架，放平是 151 厘米长的餐桌。试试把桌子往左挪，量一量椅背后面还剩多少地方。">
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.55 "Hiragino Sans GB","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#e9e9df;color:#153c3c}
+body{margin:0;min-height:100svh}
+main{width:min(1280px,calc(100% - 48px),calc((100svh - 178px)*16/9));margin:18px auto}
+section{background:#f6f3ea;overflow:hidden;border-radius:4px}
+h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#picture{display:block;position:relative;cursor:pointer;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#f6f3ea}
+#picture:focus-visible{outline-offset:-4px}
+canvas{display:block;width:100%;height:100%;pointer-events:none}
+nav{display:flex;align-items:center;gap:16px;background:#143737;color:#fffef9;padding:7px 20px 7px 13px}
+button{border:0;padding:0;font:inherit;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #4bcada;outline-offset:1px}
+#toggle{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:75px;gap:8px;font-size:16px}
+svg{width:18px;height:18px;fill:currentColor}
+input{display:block;flex:1;width:50px;min-width:40px;height:44px;appearance:none;-webkit-appearance:none;padding:0;margin:0;background:transparent;cursor:pointer;--f:0%;--track:linear-gradient(90deg,#68d0d2 var(--f),#577370 var(--f));touch-action:pan-y}
+input::-webkit-slider-runnable-track{height:5px;border-radius:6px;background:var(--track)}
+input::-moz-range-track{height:5px;border-radius:6px;background:var(--track)}
+input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:#faf8ec;width:16px;height:16px;border-radius:100%;border:0;margin-top:-5.5px}
+input::-moz-range-thumb{background:#faf8ec;width:16px;height:16px;border-radius:100%;border:0}
+output{font:500 15px/1 "Avenir Next",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{display:flex;gap:10px 24px;align-items:baseline;justify-content:space-between;margin-top:13px;color:#49605b;font-size:14px}
+p{margin:0}a{color:#165c64;text-underline-offset:4px;padding:7px 0}
+aside{display:flex;gap:18px;align-items:center;white-space:nowrap}
+@media(max-width:760px),(max-height:520px){main{width:100%;margin:0}section{border-radius:0}footer{flex-direction:column;gap:2px;padding:0 16px 8px;font-size:13px}nav{gap:11px;padding:4px 13px 4px 9px}#toggle{min-width:63px;font-size:15px}output{font-size:13px}input::-webkit-slider-thumb{width:19px;height:19px;margin-top:-7px}aside{gap:24px}}
+@media(min-width:761px) and (min-height:521px){main{min-width:min(680px,calc(100vw - 48px))}}
+body{background:#f3f1e8}
+main{width:min(1140px,100%);min-width:0;margin:0 auto;padding:38px 30px 22px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+header p{font-size:13px;letter-spacing:.1em;white-space:nowrap}
+h1{position:static;clip-path:none;width:auto;height:auto;font-size:clamp(25px,3.2vw,40px);line-height:1.35;margin:0 0 23px;letter-spacing:-.03em}
+#two{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:start}
+#bench{background:#fffdf7;border:1px solid #d4d9cd;padding:20px 22px 22px;border-radius:5px;min-width:0}
+#bench h2{font-size:19px;margin:0;line-height:1.35}
+#bench .row,#bench label{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#bench .row button{font-size:14px;padding:6px 2px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9db0aa}
+#bench label{margin-top:11px;font-size:14px}
+#bench output{font-size:15px;font-weight:bold}
+#bench input{width:100%;height:30px;--track:linear-gradient(90deg,#327970 var(--f),#e3e6dc var(--f))}
+#bench input::-webkit-slider-thumb{width:20px;height:20px;background:#164d49;margin-top:-7.5px;border:2px solid #fffef7;box-shadow:0 0 0 1px #327970}
+#bench input::-moz-range-thumb{border:1px solid #327970;background:#164d49}
+#bench .try{display:flex;align-items:center;gap:11px;padding-top:10px}
+#bench .try button{background:#e0ede6;color:#16403d;border-radius:5px;width:100%;min-height:43px;padding:8px;font-size:15px;line-height:1.2}
+#bench .try button:first-child{background:#174845;color:#fffdf5}
+#bench .try button:disabled{opacity:.7;cursor:default}
+#bench .try button:not(:disabled):hover{filter:brightness(.93)}
+#bench .sides{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:14px 0 0;font-size:13px}
+#bench .sides span:last-child{text-align:right}
+#bench strong{display:block;font-size:clamp(24px,2.5vw,30px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.25}
+#bench #right{color:#ad391d}
+#bench .mini{height:auto;width:100%;display:block;margin-top:4px}
+#bench .note{margin:7px 0 2px;font-size:14px;line-height:1.6;color:#4a5b53;min-height:3.2em}
+#why{background:none;font-size:15px;margin:16px 0 3px;line-height:1.75;max-width:41em}
+#why b{color:#934127}
+section[aria-label]{box-shadow:0 2px 9px #26322b15}
+footer{border-top:1px solid #c9cdc2;padding-top:12px;line-height:1.7;margin-top:18px}
+@media(max-width:900px){main{padding:18px 16px 20px;max-width:720px}header h1{margin:0 0 14px}header p{display:none}#two{display:block}#bench{margin-top:15px;padding:14px 16px}#why{font-size:14px;margin:12px 1px 0}footer{padding:10px 0 0;flex-direction:column;gap:3px}#bench .mini{max-height:125px}#bench .note{min-height:0}#bench label{margin-top:7px}#bench .sides{margin-top:8px}#bench input{height:34px}}
+@media(max-width:360px){main{padding:14px 10px}#bench{padding:12px}#bench .try button{font-size:13px}}
+
+.adjust{display:flex;align-items:center;gap:10px}
+.adjust button{color:#155b53;font-size:22px;width:40px;height:40px;line-height:1}
+.adjust button:disabled{opacity:.38;cursor:default}
+.adjust button:first-child{margin-left:-8px}
+.adjust button:last-child{margin-right:-8px}
+#bench .adjust input{height:40px;flex:1}
+details{border-top:1px solid #c9cdc2;padding-top:12px;margin-top:12px;font-size:15px;line-height:1.7}
+summary{cursor:pointer;font-weight:600;padding:4px 0 7px}
+details p{font-size:14px;color:#48615a}
+#snapshot{border-left:3px solid #e5ab51;padding-left:11px;color:#153c3c;margin:9px 0;font-size:15px}
+
+.question-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-top:7px}
+#copyQuestion{height:44px;padding:0 15px;border-radius:8px;background:#155b53;color:white;font-size:15px;font-weight:600}
+#copyQuestion:disabled{opacity:.5;cursor:default}
+#ask{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+#copyState,#counterNote{font-size:13px;line-height:1.65;color:#52645e}
+#counterNote{margin-top:14px}
+#snapshot{user-select:text;-webkit-user-select:text}
+</style>
+</head>
+<body>
+<main>
+<noscript>请开启 JavaScript 后播放示意动画和试摆家具。</noscript>
+<header><h1>书架一放平，椅子搁哪儿？</h1><p>住进图纸　/　餐桌试摆</p></header>
+<div id="two"><div>
+<section aria-label="十八秒静音结构示意">
+<button type="button" id="picture" aria-label="播放演示"><canvas width="1920" height="1080" id="art">自设连杆示意。假设家具在 265 厘米宽的房间里居中，书架到墙约 100 厘米，展开后桌边到墙约 57 厘米。椅背伸出桌边 46 厘米时只剩约 11 厘米。</canvas></button>
+<nav aria-label="播放控制">
+<button type="button" id="toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="symbol" d="M5 3L21 12 5 21Z"/></svg><span id="action">播放</span></button>
+<input id="seek" type="range" min="0" max="18" step="0.001" value="0" aria-label="播放进度">
+<output id="time" for="seek">00:00 / 00:18</output>
+</nav>
+</section>
+<div id="why">示例里，椅背离墙只剩 <b>11 厘米</b>。往左挪 20 厘米，另一边还够走吗？</div>
+</div>
+<section id="bench" aria-labelledby="benchhead">
+  <div class="row"><h2 id="benchhead">换成你家，挪一挪</h2><button id="restore">还原示例</button></div>
+  <div class="sides" aria-live="polite"><span>左墙到桌边<strong id="left">57 cm</strong></span><span id="rhs"><span id="rightTitle">椅背到右墙</span><strong id="right">11 cm</strong></span></div>
+  <svg class="mini" viewBox="0 0 352 110" role="img" aria-label="桌子展开后，左右两侧的剩余空间" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9 9H5V101H9" stroke="#153c3c" stroke-width="4" fill="none"/>
+    <path id="space" stroke="#dce8e3" stroke-width="21" fill="none"/>
+    <g id="top"><rect width="151" height="82" x="0" y="14" rx="1" fill="#efb77c" stroke="#97582c" stroke-width="1.4"/>
+    <path d="M30 14v82M60 14v82M91 14v82M121 14v82" stroke="#97582c" fill="none" stroke-width=".9"/>
+    <circle cx="45" cy="59" r="6.8" fill="#5acada" stroke="#156070" stroke-width="1.6"/></g>
+    <g id="seat"><rect id="red" x="0" y="35" width="46" height="40" rx="6" fill="#e96439" stroke="#a13719"/><rect id="rest" x="41" y="33" width="5" height="44" rx="1.5" fill="#a73720"/></g>
+    <defs><pattern id="over" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M-2 2L2-2M0 8L8 0M6 10L10 6" stroke="#fff4db" stroke-width="2"/></pattern></defs>
+    <rect id="clash" x="348" y="28" width="0" height="54" stroke="#ae260e" stroke-dasharray="4 2" fill="url(#over)" />
+    <path id="wall" d="M343 9H347V101H343" stroke="#153c3c" stroke-width="4"/>
+  </svg>
+  <div class="try"><button id="twenty">左挪 20 厘米</button><button id="middle">桌子居中</button></div>
+  <p class="note" id="message">桌长按 151 厘米算。红椅子放在短边，左侧没摆椅子。</p>
+  <label for="width">两面墙之间<output id="widthV" for="width">265 厘米</output></label>
+  <div class="adjust"><button type="button" data-at="width" data-dir="-1" aria-label="房间净宽减一厘米">−</button>
+  <input id="width" type="range" min="160" max="500" step="1" value="265">
+  <button type="button" data-at="width" data-dir="1" aria-label="房间净宽加一厘米">+</button></div>
+  <label for="reach">椅背伸出桌边<output id="reachV" for="reach">46 厘米</output></label>
+  <div class="adjust"><button type="button" data-at="reach" data-dir="-1" aria-label="椅背伸出距离减一厘米">−</button>
+  <input id="reach" type="range" min="0" max="95" step="1" value="46">
+  <button type="button" data-at="reach" data-dir="1" aria-label="椅背伸出距离加一厘米">+</button></div>
+  <label for="move">桌子位置<output id="moveV" for="move">居中</output></label>
+  <div class="adjust"><button type="button" data-at="move" data-dir="-1" aria-label="桌子往左挪半厘米">−</button>
+  <input id="move" type="range" min="-57" max="57" step="0.5" value="0">
+  <button type="button" data-at="move" data-dir="1" aria-label="桌子往右挪半厘米">+</button></div>
+  <details><summary>想给人留条路，怎么问价？</summary>
+  <p>可以加一句平时从哪边过、哪件家具不能动。不用发住址。</p>
+  <p id="snapshot"></p>
+  <div class="question-tools">
+   <button type="button" id="copyQuestion">复制问题</button>
+   <a id="ask" href="https://space.bilibili.com/435155419" target="_blank" rel="noopener noreferrer">去 B 站找作者 ↗</a>
+  </div><p id="copyState" role="status"></p></details>
+</section>
+</div>
+<footer>
+<p>书架深约 65 厘米，放平后桌长约 151 厘米。连杆是原理示意，未模拟水的晃动。试摆只算右边摆一把椅子时的空隙。能不能过人，请按实物试走。</p>
+<aside><a href="https://www.youtube.com/watch?v=u_t4FKcoi8Q" rel="noopener noreferrer" target="_blank">品牌原视频 ↗</a><a href="https://expandfurniture.com/products/shelf-table-convertible-bookshelf-to-table" rel="noopener noreferrer" target="_blank">尺寸原文 ↗</a></aside>
+</footer>
+<p style="font-size:14px;line-height:1.6;margin:12px 0 0;color:#48615a">桌子挪得开，卧室里的椅子也拉得开吗？ <a href="../chair/">试拉一次 →</a></p>
+<p id="counterNote" hidden>只汇总本页的浏览和操作次数。填写的尺寸和问话内容不会上传。</p>
+</main>
+<script>
+/* Original cutaway for a five-shelf table. All geometry is in cm until projected. */
+(function(root){
+  'use strict';
+  const DURATION=18, W=1920, H=1080;
+  // Manufacturer's PLAN dimensions in inches. No manufacturer mechanism was used.
+  const breadth=38.2*2.54, base=25.6*2.54, open=59.4*2.54;
+  const room=265, back=46, n=5, kerf=.28, pitch=(open+kerf)/n, plank=pitch-kerf, halfPivot=7.65;
+  const P={paper:'#F6F3EA', ink:'#153C3C', text:'#143536', light:'#63756F', faint:'#BBC6BB',
+    rule:'#D4D9CD', blue:'#067D9E', water:'#50C5D5', red:'#D64524', cherry:'#AD361C',
+    maple:'#E6AA66', wood:'#B96C33', white:'#FFFEFA'};
+  const clamp=v=>Math.min(1,Math.max(0,v));
+  const smooth=v=>v*v*(3-2*v);
+  const fade=(t,a,b)=>smooth(clamp((t-a)/(b-a)));
+  const stop=(t,a,b)=>{const v=clamp((t-a)/(b-a));return v*v*v*(10+v*(-15+6*v));};
+  const sideAngle=t=>Math.PI/2*stop(t,.58,6.04);
+  const planAngle=t=>Math.PI/2*stop(t,10.36,12.4);
+  const chairIn=t=>stop(t,13.72,14.92);
+  function sections(angle){
+    return [-2,-1,0,1,2].map(i=>({i,x:i*pitch*Math.sin(angle),y:i*pitch*Math.cos(angle)}));
+  }
+  function dimensions(t){
+    const a=planAngle(t), boards=sections(a), length=Math.max(base,boards[4].x*2+plank);
+    const chair=chairIn(t), edge=length/2+back*chair;
+    return {a,boards,length,chair,edge,gap:room/2-edge};
+  }
+  function render(ctx,time){
+    const t=Math.min(DURATION,Math.max(0,Number(time)||0)), c=ctx;
+    c.save();c.scale(c.canvas.width/W,c.canvas.height/H);
+    function rect(x,y,w,h,fill,r=0,stroke=null,lw=1){
+      c.beginPath();if(r)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);
+      if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
+    }
+    function line(x1,y1,x2,y2,s,lw=1,dash=[]){
+      c.beginPath();c.setLineDash(dash);c.lineWidth=lw;c.strokeStyle=s;c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([]);
+    }
+    function path(points,fill=null,stroke=null,lw=1){
+      c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();
+      if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
+    }
+    function ellipse(x,y,rx,ry,fill,stroke=null,lw=1){
+      c.beginPath();c.ellipse(x,y,rx,ry,0,0,2*Math.PI);
+      if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
+    }
+    function dot(x,y,r,col,stroke=null,lw=1){ellipse(x,y,r,r,col,stroke,lw)}
+    function group(alpha,fn){if(alpha<=0)return;c.save();c.globalAlpha*=clamp(alpha);fn();c.restore()}
+    function txt(str,x,y,size,color=P.text,weight=600,align='left',type='cn'){
+      c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic';
+      c.font=weight+' '+size+'px '+(type==='num'?'"Avenir Next","Helvetica Neue",Arial,sans-serif':'"Hiragino Sans GB","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif');
+      c.fillText(str,x,y);return c.measureText(str).width
+    }
+    function paper(){
+      rect(0,0,W,H,P.paper);
+      for(let i=0;i<45;i++)for(let j=0;j<23;j++)dot(i*42+36,j*42+74,1.18,'#DADFD3');
+      // Keep the text column calm.
+      rect(0,0,704,H,P.paper);
+    }
+    function heading(plan){
+      rect(100,72,55,7,plan?P.red:P.blue,3);
+      txt(plan?'俯视  /  走道试摆':'侧视  /  连杆示意',178,88,32,P.text,600);
+      txt(plan?'假设房间净宽 265 cm，家具居中':'自设结构，杯子随层板移动',1820,87,30,P.light,400,'right');
+      line(100,122,1820,122,P.rule,2);
+    }
+    function headingText(a,b,alpha,col=P.text){
+      group(alpha,()=>{txt(a,96,329,75,P.text);txt(b,96,432,75,col);});
+    }
+    function smallHint(str,col,y,alpha){
+      group(alpha,()=>{line(102,y-14,145,y-14,col,6);txt(str,168,y,35,col,600)});
+    }
+    function woodSide(x,y,w,h){
+      rect(x-w/2,y,w,h,'#B96C34',3,P.ink,2.2);
+      rect(x-w/2+1.4,y+1.4,w-2.8,h*.65,'#EDB575',2);
+      line(x-w*.40,y+4,x+w*.31,y+4,'#F7D09A',1.5);
+      line(x-w*.21,y+h*.55,x+w*.43,y+h*.55,'#D5914D',1.1);
+    }
+    function glass(x,y){
+      c.save();c.translate(x,y);
+      ellipse(0,-1,33,3,'#A67A4F');
+      // Handle and transparent walls, with a level water line.
+      c.beginPath();c.moveTo(25,-66);c.bezierCurveTo(62,-71,56,-19,25,-24);
+      c.strokeStyle='#14566B';c.lineWidth=11;c.stroke();c.strokeStyle='#D8F0E9';c.lineWidth=5;c.stroke();
+      path([[-32,-83],[32,-83],[27,-4],[22,-1],[-22,-1],[-27,-4]],'#E2F5F1','#134F5D',4);
+      path([[-28,-56],[28,-56],[24,-9],[-24,-9]],P.water);
+      path([[-25,-23],[-5,-31],[25,-36],[24,-9],[-24,-9]],'#1CABC0');
+      line(-28,-56,28,-56,P.blue,3);line(-21,-74,-18,-21,'#FFFEF6',5);
+      line(-33,-83,33,-83,'#17495A',5);line(-24,-7,24,-7,'#95DBDC',3);
+      c.restore();
+    }
+    function chairSide(x,y,alpha){
+      group(alpha,()=>{
+        const seat=y-225, w=back*5.35-7;
+        const leg=(a,b)=>{line(a,seat+16,b,y-5,P.cherry,18);line(a-3,seat+16,b-3,y-5,'#E56542',6)};
+        leg(x+33,x+8);leg(x+w-26,x+w-10);
+        line(x+w-26,seat+20,x+w-8,seat-166,P.cherry,17);
+        rect(x+w-30,seat-197,37,127,'#E5613F',12,P.cherry,4);
+        rect(x,seat-3,w,25,'#EC7754',9,P.cherry,4);
+        line(x+14,seat+3,x+w-16,seat+3,'#F8A584',3);
+      });
+    }
+    function side(){
+      const s=5.35, X=1190, Y=526, floor=937, a=sideAngle(t), boards=sections(a);
+      const points=boards.map(({x,y})=>[X+x*s,Y+y*s]);
+      const first=points[0],last=points[4],cup=points[1],u=s*halfPivot;
+      const moving=fade(t,1.15,2.1)*(1-fade(t,5.4,5.95));
+      const final=fade(t,5.85,6.15);
+      // Datum and the stationary pedestal.
+      rect(704,floor,1216,143,P.paper);
+      line(713,floor,1820,floor,P.light,2.65);
+      line(713,floor-34,1820,floor-34,P.rule,2.5);
+      ellipse(X,floor+3,226,11,'#DFE0D3');
+      const foot=base*s/2;
+      for(const dir of [-1,1]){
+        const upper=X+dir*u,bottom=X+dir*(foot-22);
+        line(upper,Y+8,bottom,floor-14,'#1A4140',24);
+        line(upper-4,Y+13,bottom-4,floor-20,'#53706A',5);
+        rect(bottom-17,floor-12,34,12,'#163635',3);
+      }
+      rect(X-foot,floor-27,foot*2,20,P.ink,6);
+      line(X-foot+8,floor-21,X+foot-8,floor-21,'#51716D',4);
+      group(.66*(1-fade(t,5,6)),()=>{
+        line(X-open*s/2,Y,X+open*s/2,Y,'#84988D',2.8,[11,9]);
+        for(const d of [-1,1])line(X+d*open*s/2,Y-9,X+d*open*s/2,Y+14,'#84988D',3);
+      });
+      // The swept arc belongs to the left joint of the cup tray only.
+      group(moving,()=>{
+        c.beginPath();c.setLineDash([6,7]);c.arc(X-u,Y+8,pitch*s,Math.PI,Math.PI*1.5);
+        c.strokeStyle='#1688A5';c.lineWidth=3;c.stroke();c.setLineDash([]);
+        line(cup[0]-158,cup[1],cup[0]+157,cup[1],P.blue,2.7,[8,7]);
+      });
+      for(const d of [-1,1]){
+        const x1=first[0]+d*u,y1=first[1]+8,x2=last[0]+d*u,y2=last[1]+8;
+        line(x1,y1,x2,y2,P.ink,19);
+        line(x1,y1,x2,y2,d===-1?'#2D6870':'#4D7F79',12);
+      }
+      points.forEach(([x,y])=>woodSide(x,y,plank*s,15));
+      for(const [x,y] of points)for(const d of [-1,1]){
+        dot(x+d*u,y+8,8.8,P.ink);dot(x+d*u,y+8,4.6,'#FAE2BC');
+      }
+      // Emphasise one parallelogram. Both hinge pairs lie exactly on the shelves.
+      group(moving,()=>{
+        for(const d of [-1,1]){
+          line(X+d*u,Y+8,cup[0]+d*u,cup[1]+8,'#008BA5',8);
+          for(const [x,y] of [[X,Y],cup]){
+            dot(x+d*u,y+8,12.5,'#FBF6E6',P.blue,4);
+            dot(x+d*u,y+8,4.7,P.blue);
+          }
+        }
+        line(cup[0]-u+12,cup[1]+8,cup[0]+u-12,cup[1]+8,P.blue,5);
+        line(X-u+12,Y+8,X+u-12,Y+8,P.blue,5);
+      });
+      glass(cup[0]-4,cup[1]-1);
+      // Minimal pointer to a static waterline; recedes as soon as the joints are lit.
+      group(1-fade(t,1.45,1.94),()=>{
+        const x=cup[0]-40,y=cup[1]-57;
+        line(x-155,y,x-6,y,P.blue,2.8,[9,7]);
+        dot(x,y,4.5,P.blue);
+        txt('水面示意',x-173,y+10,32,P.blue,600,'right');
+      });
+      chairSide(X+open*s/2,floor,fade(t,6.48,7.13));
+      heading(false);
+      headingText('杯子不拿，','书架能放平吗？',1-fade(t,1.77,1.97),P.blue);
+      headingText('两根杆同步转，','层板保持水平。',fade(t,1.97,2.16)*(1-fade(t,5.6,5.87)),P.blue);
+      headingText('杯子倒是没歪。','我的椅子搁哪儿？',final,P.red);
+      smallHint('看这四个铰点',P.blue,585,moving);
+      group(moving,()=>{
+        const left=480,right=Math.min(cup[0]-u-21,830);
+        line(left,571,right,571,P.blue,2.4);
+        line(right,571,cup[0]-u-12,cup[1]+15,P.blue,2.4);
+      });
+      group(final,()=>{
+        const l=X-open*s/2,r=X+open*s/2;
+        line(l,Y-16,l,304,P.light,2);line(r,Y-16,r,304,P.light,2);
+        line(l,321,r,321,P.ink,2.6);
+        for(const x of [l,r])line(x-8,331,x+8,311,P.ink,3);
+        txt('展开约 151 cm',X,298,40,P.ink,600,'center');
+      });
+      txt('原理模型  ·  未模拟水的晃动',101,1008,30,P.light,400);
+    }
+    function chairTop(x,y,w,h){
+      const dark='#A3321D';
+      rect(x+3,y-h/2+5,w,h,'#D8B69A',23);
+      rect(x,y-h/2,w-10,h,'#D4502E',24,dark,4);
+      rect(x+9,y-h/2+9,w-28,h-18,'#F07B55',19);
+      rect(x+15,y-h/2+17,w-44,h-34,'#E86943',15);
+      line(x+22,y-h/2+14,x+w-40,y-h/2+14,'#FFBD91',3);
+      for(const i of [-1,1])rect(x+w-32,y+i*(h/2-22)-8,25,16,dark,3);
+      rect(x+w-16,y-h/2-1,16,h+2,'#B83920',7,dark,3);
+      line(x+w-10,y-h/2+11,x+w-10,y+h/2-11,'#EC785A',3);
+    }
+    function boardTop(x,y,w,h,i){
+      rect(x-w/2,y-h/2,w,h,i%2?'#ECB478':'#F0BE83',3,'#925C34',2.4);
+      line(x-w/2+5,y-h/2+7,x-w/2+5,y+h/2-7,'#F8D09B',2);
+      for(let j=0;j<8;j++){
+        const xx=x-w/2+10+j*(w-16)/8;
+        c.beginPath();c.moveTo(xx,y-h*.49);c.bezierCurveTo(xx+7*Math.sin(i+j*1.63),y-h*.10,xx+5*Math.cos(j),y+h*.14,xx,y+h*.49);
+        c.strokeStyle=j%2?'#DF9F61':'#F9CF9F';c.lineWidth=1.6;c.stroke();
+      }
+      if(i===-1){
+        // Same cup as the side-view sketch.
+        ellipse(x+5,y+4,31,31,'#CB945A');
+        ellipse(x+30,y,13,8,null,'#124A58',7);
+        dot(x,y,27,'#DDF2EA','#124A58',4);dot(x,y,21,'#42BDC9');
+        c.beginPath();c.arc(x,y,16,3.4,4.8);c.strokeStyle='#E5FAF3';c.lineWidth=3;c.stroke();
+      }
+    }
+    function plan(){
+      const {a,boards,length,chair,edge,gap}=dimensions(t);
+      const scale=4, X=1290,Y=555, L=X-room*scale/2, R=X+room*scale/2, T=198, B=912;
+      const boardW=plank*scale, tableH=breadth*scale, from=X+edge*scale, xTable=X+length*scale/2;
+      const adding=t>=13.44 && t<14.92;
+      // Fixed room and its two internal wall faces.
+      rect(L-16,T-16,R-L+32,B-T+32,'#2A4A48',2);
+      rect(L,T,R-L,B-T,'#FBFAF4');
+      for(let x=L+80;x<R;x+=80)line(x,T,x,B,'#E4E5DA',1.8);
+      for(let y=T+80;y<B;y+=80)line(L,y,R,y,'#E4E5DA',1.8);
+      for(const d of [-1,1]){const x=X+d*base/2*scale;line(x,T+16,x,B-16,'#9AABA1',2.5,[8,9])}
+      // A strip a chair's width across, so its clear area ends at the same wall throughout.
+      const stripH=46*scale;
+      const gapColor=chair>0?P.red:P.blue;
+      group(.13,()=>rect(from,Y-stripH/2,R-from,stripH,gapColor));
+      group(.44,()=>{
+        c.beginPath();c.rect(from,Y-stripH/2,R-from,stripH);c.clip();
+        for(let i=from-stripH;i<R;i+=20)line(i,Y+stripH/2,i+stripH,Y-stripH/2,gapColor,2.5)
+      });
+      // Project the foot before the slats. In the upright state the footprint is wider than a slat.
+      const foot=base*scale;
+      for(const v of [-1,1])rect(X-foot/2,Y+v*(tableH/2-22)-9,foot,18,P.ink,4);
+      group(1-fade(t,10.7,11.31),()=>{
+        c.setLineDash([8,7]);rect(X-foot/2,Y-tableH/2,foot,tableH,null,0,P.ink,2.5);c.setLineDash([]);
+      });
+      boards.slice().reverse().forEach(b=>boardTop(X+b.x*scale,Y,boardW,tableH,b.i));
+      // Put the chair in the plan before taking the second measurement.
+      group(fade(t,13.44,13.78),()=>chairTop(xTable,Y,back*scale,stripH));
+      if(chair>0)group(chair,()=>line(from,Y-stripH/2-2,from,Y+stripH/2+2,P.cherry,4));
+      const yTape=286;
+      const color=t>=13.72?P.red:P.blue;
+      line(from,yTape-14,from,Y-stripH/2-9,color,2.6,[7,7]);
+      line(R-1,yTape-14,R-1,Y-stripH/2-9,color,2.6,[7,7]);
+      line(from,yTape,R-1,yTape,color,4);
+      for(const x of [from,R-1])line(x-6,yTape+12,x+6,yTape-12,color,4);
+      const gapMid=(from+R)/2;
+      const lab=(Math.round(gap))+' cm';
+      if(!adding && gap>38){txt(lab,gapMid,264,43,color,600,'center','num')}
+      else if(!adding){
+        line(from-13,yTape,from-40,yTape,color,2.4);
+        txt(lab,from-52,yTape+13,43,color,600,'right','num')
+      }
+      const l=X-length*scale/2,r=X+length*scale/2, by=827;
+      line(l,Y+tableH/2+9,l,by+12,P.light,2);line(r,Y+tableH/2+9,r,by+12,P.light,2);
+      line(l,by,r,by,P.ink,2.5);
+      for(const x of [l,r])line(x-7,by+9,x+7,by-9,P.ink,3);
+      txt('约 '+Math.round(length)+' cm',X,by+56,37,P.ink,600,'center');
+      heading(true);
+      const isChair=t>=14.92,isShelf=t<=10.70;
+      const label=adding?'假设椅背伸出桌边':isChair?'椅背到墙':isShelf?'书架到墙':t<12.35?'这侧净宽':'桌边到墙';
+      txt(label,96,308,adding?60:65,P.text);
+      const number=String(adding?back:Math.round(gap)), shade=adding?P.red:color;
+      const numWidth=txt(number,86,535,224,shade,700,'left','num');
+      txt('cm',106+numWidth,529,66,shade,600,'left','num');
+      if(isShelf)txt('书架整体深约 65 cm',101,654,42,P.text,600);
+      else if(adding)txt('再算上这把椅子。',101,654,42,P.text,600);
+      else if(!isChair){
+        txt('中心不动，桌面向两边展开',101,654,40,P.text,600);
+        group(fade(t,12.12,12.34),()=>txt('这边少了 '+Math.round((open-base)/2)+' cm',98,785,53,P.blue,600));
+      }
+      else{
+        txt('假设椅背伸出桌边 46 cm',101,654,40,P.text,600);
+        group(fade(t,15.15,15.57),()=>txt('人从哪儿过？',97,810,64,P.red,600));
+      }
+      txt('尺寸参考 Expand Furniture  ·  房间与摆法为假设',101,1008,30,P.light,400);
+      txt('尺寸取整，单位为厘米',1820,1008,30,P.light,400,'right');
+    }
+    c.lineCap='round';c.lineJoin='round';
+    paper();if(t<8.52)side();else plan();
+    c.restore();
+  }
+  const api={duration:DURATION,width:W,height:H,render,sections,sideAngle,dimensions,measurements:{room,back,base,open,breadth,pitch,plank,halfPivot}};
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else root.ShelfFilm=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+</script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const picture=$('picture'), button=$('toggle'), slider=$('seek'), clock=$('time');
+  const ctx=$('art').getContext('2d',{alpha:false}), film=window.ShelfFilm,D=film.duration;
+  let t=0, running=false, origin=0, frameId=0, mode='';
+  function sync(){
+    const current=running?'暂停':t>=D?'重播':'播放';
+    if(mode!==current){
+      mode=current;
+      $('action').textContent=mode;
+      picture.setAttribute('aria-label',mode+'演示');
+      $('symbol').setAttribute('d',mode==='暂停'?'M5 3H10V21H5ZM14 3H19V21H14Z':mode==='播放'?'M5 3L21 12 5 21Z':'M12 3A9 9 0 1 1 3 12H6A6 6 0 1 0 12 6V10L5 5 12 0Z');
+    }
+    slider.value=String(t);slider.style.setProperty('--f',t/D*100+'%');
+    slider.setAttribute('aria-valuetext',t.toFixed(1)+' 秒，共 18 秒');
+    clock.textContent='00:'+String(Math.floor(t)).padStart(2,'0')+' / 00:18';
+  }
+  function draw(){film.render(ctx,t);sync()}
+  function pause(){running=false;cancelAnimationFrame(frameId);frameId=0;sync()}
+  function seekTo(seconds){
+    const v=Number(seconds);if(!Number.isFinite(v))throw new TypeError('需要有限秒数');
+    pause();t=Math.min(D,Math.max(0,v));draw();return t;
+  }
+  function tick(now){
+    if(!running)return;
+    t=Math.min(D,Math.max(0,(now-origin)/1000));
+    if(t>=D)running=false;
+    draw();if(running)frameId=requestAnimationFrame(tick);
+  }
+  function play(){
+    if(running)return;
+    if(t>=D)t=0;
+    origin=performance.now()-1000*t;running=true;draw();frameId=requestAnimationFrame(tick);
+  }
+  function toggle(){running?pause():play()}
+  for(const el of [picture,button])el.addEventListener('click',toggle);
+  slider.addEventListener('pointerdown',pause);
+  slider.addEventListener('input',()=>seekTo(slider.value));
+  document.addEventListener('keydown',event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey||event.target.closest("#bench"))return;
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+      event.preventDefault();seekTo(t+(event.key==='ArrowLeft'?-1:1)*(event.shiftKey?1/25:1));
+    }else if(event.code==='Space'&&!['BUTTON','A'].includes(event.target.tagName)){
+      event.preventDefault();if(!event.repeat)toggle();
+    }
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+  window.seekTo=seekTo;
+  window.shelfPlayer={seekTo,play,pause,duration:D,get currentTime(){return t},get playing(){return running}};
+  const stamp=Number(new URLSearchParams(location.search).get('t'));seekTo(Number.isFinite(stamp)?stamp:0);
+})();
+</script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const w=$('width'),s=$('reach'),m=$('move');
+ function update(){
+   const W=+w.value,B=+s.value,half=(W-151)/2;
+   m.min=-half;m.max=half;
+   const shift=+m.value,L=half+shift,R=half-shift-B;
+   const unit=v=>v+' 厘米';
+   $('widthV').textContent=unit(W);$('reachV').textContent=unit(B);
+   $('moveV').textContent=shift?'向'+(shift<0?'左':'右')+' '+unit(Math.abs(shift)):'居中';
+   for(const el of [w,s,m]){
+     el.setAttribute('aria-valuetext',$(el.id+'V').textContent);
+     el.style.setProperty('--f',100*(el.value-el.min)/(el.max-el.min)+'%');
+   }
+   $('left').textContent=L+' cm';$('right').textContent=Math.abs(R)+' cm';
+   $('rightTitle').textContent=R<0?'右侧还差':B?'椅背到右墙':'桌边到右墙';
+   $('message').textContent=R<0?(L+R<0?'斜线处越过了右墙。桌子靠到左墙也还差 '+unit(-(L+R))+'。试试缩小椅子伸出的距离。':'斜线处越过了右墙。再往左挪 '+unit(-R)+'，椅背就刚好贴墙。'):R===0?(B?'椅背':'桌边')+'已经贴墙了。':shift===0?'桌长按 151 厘米算。'+(B?'红椅子放在短边，左侧没摆椅子。':'这次只看桌子。两面墙分到一样宽的空隙。'):'往'+(shift<0?'左':'右')+'挪了 '+unit(Math.abs(shift))+'，'+(shift<0?'左':'右')+'侧剩 '+unit(shift<0?L:R)+'。';
+   // Keep the full chair in view. Only its portion beyond the wall gets stripes.
+   const over=Math.max(0,-R),k=342/(W+over),x=5+k*L,y=5+k*(L+151);
+   const sw=B*k,wallX=5+k*W;
+   $('wall').setAttribute('d','M'+(wallX-4)+' 9H'+wallX+'V101h-4');
+   $('top').setAttribute('transform','translate('+x+' 0) scale('+k+' 1)');
+   $('seat').setAttribute('transform','translate('+y+' 0)');
+   $('seat').style.display=sw>0?'':'none';
+   $('red').setAttribute('width',sw);$('rest').setAttribute('x',Math.max(0,sw-4));$('rest').setAttribute('width',Math.min(sw,4));
+   $('space').setAttribute('d','M5 55 H'+x+' M'+Math.min(y+sw,wallX)+' 55 H'+wallX);
+   $('clash').setAttribute('x',wallX);$('clash').setAttribute('width',over*k);$('clash').style.display=R<0?'':'none';
+   $('wall').setAttribute('stroke',R<0?'#c52f14':'#153c3c');
+   const extra=Math.min(20,L);$('twenty').disabled=!extra;
+   $('twenty').textContent=extra?'左挪 '+unit(extra):'已贴左墙';
+   $('middle').disabled=shift===0;
+   $('snapshot').textContent='我家两面墙相隔 '+unit(W)+'，桌长 151 厘米，'+(B?'右边的椅背伸出桌边 '+unit(B):'两头都不放椅子')+'。桌子'+$('moveV').textContent+'，'+(R<0?'右边还差 '+unit(-R):'左边剩 '+unit(L)+'，右边剩 '+unit(R))+'。能帮我比较两种摆法吗？费用怎么算？';
+   $('copyState').textContent='';
+   for(const b of buttons){
+     const input=$(b.dataset.at);
+     b.disabled=b.dataset.dir==='-1'?+input.value<=+input.min:+input.value>=+input.max;
+   }
+ }
+ const buttons=document.querySelectorAll('#bench [data-at]');
+ for(const b of buttons)b.addEventListener('click',()=>{
+   $(b.dataset.at).stepUp(+b.dataset.dir);
+   update();
+ });
+ for(const el of [w,s,m])el.addEventListener('input',update);
+ $('twenty').onclick=()=>{m.value=Math.max(+m.min,+m.value-20);update()};
+ $('middle').onclick=()=>{m.value=0;update()};
+ $('restore').onclick=()=>{w.value=265;s.value=46;m.value=0;update()};
+ update();
+})();
+</script>
+<script>
+(function(){
+  const draft=document.getElementById('snapshot'), copy=document.getElementById('copyQuestion');
+  const status=document.getElementById('copyState');
+  copy.addEventListener('click',async()=>{
+    const text=draft.textContent;
+    try{
+      await navigator.clipboard.writeText(text);
+      if(text===draft.textContent)status.textContent='已复制。可以改好再发，网页不会替你发送。';
+    }catch{
+      if(text!==draft.textContent)return;
+      const range=document.createRange(), selected=window.getSelection();
+      range.selectNodeContents(draft);
+      selected.removeAllRanges();selected.addRange(range);
+      status.textContent='请长按上面的文字，选“复制”。';
+    }
+  });
+
+  const qa=new URLSearchParams(location.search).get('qa')==='1';
+  if(qa){
+    for(const a of document.querySelectorAll('a[href^="../"]'))a.search='?qa=1';
+  }
+  if(qa || document.documentElement.dataset.mmmStats!=='on' || !/^https?:$/.test(location.protocol))return;
+  document.getElementById('counterNote').hidden=false;
+  const sent=new Set();
+  function count(name){
+    if(document.visibilityState!=='visible'||sent.has(name))return;
+    sent.add(name);
+    fetch('/mmm-event',{method:'POST',body:'shelf.'+name,mode:'same-origin',redirect:'error',
+      credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
+  }
+  count('view');
+  document.addEventListener('visibilitychange',()=>count('view'));
+  const ask=document.getElementById('ask');
+  ask.addEventListener('click',e=>{if(e.isTrusted)count('ask')});
+  const sliders=Array.from(document.querySelectorAll('#bench input'));
+  function trial(e){
+    if(e.isTrusted&&sliders.some(f=>+f.value!==+f.defaultValue))count('try');
+  }
+  for(const f of sliders)f.addEventListener('input',trial);
+  for(const b of document.querySelectorAll('#bench [data-at],#twenty,#middle')){
+    b.addEventListener('click',trial);
+  }
+})();
+</script>
+</body>
+</html>
