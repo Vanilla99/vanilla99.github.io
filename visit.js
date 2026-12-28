@@ -8,6 +8,7 @@
  const choices={
   motion:draft.value,
   model:s('I have dimensions for a product. Can we start with a paid test showing one assembly step? What files, fee and lead time would that involve?','我有一份产品尺寸，想演示一个装配步骤。能否先付费试做？想了解需要的文件、报价和时间。'),
+  layout:s('Could you quote two layouts for a room [ ] cm wide? I need to check whether [ ] clears [ ] when it moves. Which measurements would you need, and could you include a scaled plan?','房间净宽【 】厘米，想确认【 】移动时会不会碰到【 】。如果按尺寸试两种摆法并给一张比例图，需要量什么？想了解报价和时间。'),
   game:s('I saw Pinebell Post. I need a [paper / screen / wooden] game for [group]. Could you quote a paid test of one puzzle, including usage terms?','我看过《松铃邮局》。有一场约【 】人的活动，想做【纸上／大屏／木板】版。能先付费试一关吗？请说明报价和能使用的场合。'),
   house:s('I saw The Green Door. I’m interested in a miniature of a [building type], about [ ] cm. The detail I want to keep is [ ]. What would a paid proof cost, and what reference would you need?','我看过《那扇绿门》。想做一栋【建筑类型】的微缩模型，目标大小【 】厘米。最想保留【 】。请问先做一份付费小样，需要哪些参考资料，费用怎么算？'),
   object:s('I saw Borrowed Moon. I’d like a keepsake of a local landmark. What references would you need for a paid study, and what would the first concept and a revision cost?','我看过《借月》，想做一款带地方特色的纪念品。可以先付费做一张概念图吗？想了解需要哪些参考、报价和修改范围。'),
